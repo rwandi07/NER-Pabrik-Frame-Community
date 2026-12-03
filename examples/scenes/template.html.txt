@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id" data-resolution="portrait">
+<head><meta charset="utf-8"><meta name="viewport" content="width=1080,height=1920">
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#101b29}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#304a60,#101b29 76%);color:#f5f7fa;font-family:Arial,sans-serif}
+.label{position:absolute;left:144px;top:270px;color:#91dcd0;font-size:27px;letter-spacing:3px}
+h1{position:absolute;left:144px;top:335px;width:720px;margin:0;font-size:72px;line-height:1.1}
+#stage{position:absolute;left:165px;top:510px;width:700px;height:646px}
+#caption{position:absolute;left:144px;right:210px;top:1170px;padding:22px 28px;background:#111d2d;border:2px solid #557482;border-radius:32px;font-size:38px;line-height:1.23}
+#end{position:absolute;left:144px;right:210px;top:1230px;font-size:56px;line-height:1.15;text-align:center;font-weight:bold;opacity:0}
+.footer{position:absolute;top:1500px;left:144px;color:#a8bacc;font-size:24px;letter-spacing:2px}
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920">
+<div class="label">COMMUNITY / SCENE TIMING</div><h1 id="heading">__TITLE__</h1>
+<svg id="stage" viewBox="0 0 900 830" aria-hidden="true">
+<circle cx="450" cy="410" r="315" stroke="#59758a" stroke-width="2" fill="none"/>
+<g id="orbit"><circle cx="450" cy="410" r="340" fill="none" stroke="transparent" stroke-width="1"/><circle cx="450" cy="95" r="23" fill="#8fd8c9"/><circle cx="135" cy="410" r="15" fill="#ffc780"/><circle cx="765" cy="410" r="18" fill="#f4f6fa"/></g>
+<g id="tile"><rect x="270" y="230" width="360" height="360" rx="70" fill="#8fd8c9"/><path d="M410 336L333 410L410 484M490 336L567 410L490 484" stroke="#102233" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="bars" fill="#ffc780" opacity="0"><rect x="180" y="650" width="120" height="20" rx="10"/><rect x="330" y="650" width="180" height="20" rx="10"/><rect x="540" y="650" width="180" height="20" rx="10"/></g>
+</svg>
+<div id="caption">__CAPTION__</div><div id="end">Buat dengan kode.</div>
+<div class="footer">VOICE + MUSIC + CAPTION</div>
+<audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="__TOTAL__" data-track-index="1" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const speech=__SPEECH__, total=__TOTAL__, scenes=__SCENES__;
+const tl=gsap.timeline({paused:true});
+tl.set(["#tile","#orbit"],{svgOrigin:"450 410"},0)
+.fromTo("#tile",{scale:.2,opacity:0},{scale:1,opacity:1,duration:Math.min(1,speech*.2)},0)
+.fromTo("#orbit",{rotation:0},{rotation:360,duration:total,ease:"none"},0)
+
+.to("#caption",{opacity:0,duration:.15},speech)
+.to("#end",{opacity:1,duration:.25},speech+.15);
+for (let i=0;i<scenes.length;i++) {
+  const s=scenes[i];
+  // The DOM text is swapped deterministically using GSAP TextPlugin-free set.
+  tl.set("#heading",{textContent:s.title},s.start);
+  tl.set("#caption",{textContent:s.text},s.start);
+  if(i>0) {
+    tl.fromTo("#tile",{rotation:(i-1)*90},{rotation:i*90,duration:Math.min(.6,s.duration/3),ease:"power2.inOut"},s.start);
+  }
+  if(i===scenes.length-1) tl.to("#bars",{opacity:1,duration:.3},s.start);
+}
+window.__timelines.main=tl;
+</script></body></html>

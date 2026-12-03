@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1080,height=1920">
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d1724}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#244159,#0d1724 72%);font-family:Arial,sans-serif;color:#f2f6f9}
+#art{position:absolute;left:90px;top:400px;width:900px;height:900px}
+.label{position:absolute;top:120px;left:90px;font-size:38px;letter-spacing:7px;color:#9edfd4}
+.message{position:absolute;top:1370px;left:90px;width:900px;text-align:center;font-size:100px;font-weight:700;line-height:1.05}
+.footer{position:absolute;bottom:95px;left:90px;width:900px;text-align:center;font-size:34px;color:#a0b3c7;letter-spacing:3px}
+</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+<div class="label">COMMUNITY / DEMO 01</div>
+<svg id="art" viewBox="0 0 900 900" aria-hidden="true">
+<circle cx="450" cy="450" r="335" fill="none" stroke="#496378" stroke-width="2"/>
+<circle cx="450" cy="450" r="260" fill="none" stroke="#496378" stroke-width="2" stroke-dasharray="6 18"/>
+<g id="orbit" style="transform-origin:450px 450px">
+<circle cx="450" cy="115" r="26" fill="#9edfd4"/>
+<rect x="710" y="416" width="68" height="68" rx="14" fill="#ffc477"/>
+<circle cx="116" cy="450" r="20" fill="#f2f6f9"/>
+</g>
+<g id="core" style="transform-origin:450px 450px">
+<rect x="300" y="300" width="300" height="300" rx="55" fill="#9edfd4"/>
+<path d="M405 385 L345 450 L405 515 M495 385 L555 450 L495 515" stroke="#0d1724" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g></svg>
+<div id="m1" class="message">One idea.</div>
+<div id="m2" class="message">Make it move.</div>
+<div id="m3" class="message">Create with code.</div>
+<div class="footer">ORIGINAL MOTION GRAPHICS</div>
+<audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="12" data-track-index="1" data-volume="0.65"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl=gsap.timeline({paused:true});
+tl.set(["#m2","#m3"],{opacity:0},0)
+.fromTo("#core",{scale:0.15,opacity:0},{scale:1,opacity:1,duration:1.2,ease:"power3.out"},0)
+.fromTo("#orbit",{rotation:0},{rotation:360,duration:12,ease:"none"},0)
+.fromTo("#m1",{opacity:0,y:40},{opacity:1,y:0,duration:0.7},0.2)
+.to("#m1",{opacity:0,duration:0.3},3.5)
+.fromTo("#m2",{opacity:0,y:40},{opacity:1,y:0,duration:0.6},3.9)
+.to("#core",{rotation:90,duration:1.5,ease:"power2.inOut"},4)
+.to("#m2",{opacity:0,duration:0.3},7.5)
+.fromTo("#m3",{opacity:0,y:40},{opacity:1,y:0,duration:0.7},8)
+.to("#core",{rotation:180,scale:1.12,duration:1.6,ease:"power2.inOut"},8);
+window.__timelines.main=tl;
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id" data-resolution="portrait">
+<head><meta charset="utf-8"><meta name="viewport" content="width=1080,height=1920">
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#101b29}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#304a60,#101b29 76%);color:#f5f7fa;font-family:Arial,sans-serif}
+.label{position:absolute;left:144px;top:270px;color:#91dcd0;font-size:27px;letter-spacing:3px}
+h1{position:absolute;left:144px;top:335px;width:720px;margin:0;font-size:72px;line-height:1.1}
+#stage{position:absolute;left:165px;top:510px;width:700px;height:646px}
+#caption{position:absolute;left:144px;right:210px;top:1170px;padding:22px 28px;background:#111d2d;border:2px solid #557482;border-radius:32px;font-size:38px;line-height:1.23}
+#end{position:absolute;left:144px;right:210px;top:1230px;font-size:48px;line-height:1.15;text-align:center;font-weight:bold;opacity:0}
+.footer{position:absolute;top:1500px;left:144px;color:#a8bacc;font-size:24px;letter-spacing:2px}
+</style><script src="assets/diorama.bundle.js"></script></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920">
+<div class="label">COMMUNITY / DIORAMA 3D</div><h1 id="heading">__TITLE__</h1>
+<div id="stage" data-layout-ignore></div>
+<div id="caption">__CAPTION__</div><div id="end">Dari benih menjadi pohon.</div>
+<div class="footer">THREE.JS / CPU RENDERER</div>
+<audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="__TOTAL__" data-track-index="1" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const speech=__SPEECH__, total=__TOTAL__, scenes=__SCENES__;
+const world=window.createDiorama(document.getElementById("stage"));
+const clock={time:0};
+const tl=gsap.timeline({paused:true});
+function drawAt(t){
+  t=Math.max(0,Math.min(total,t));
+  const i=Math.max(0,scenes.findLastIndex(s=>s.start<=t));
+  const s=scenes[i];
+  const progress=Math.max(0,Math.min(1,(t-s.start)/s.duration));
+  world.draw(i,progress,t);
+  document.getElementById("heading").textContent=s.title;
+  document.getElementById("caption").textContent=s.text;
+  document.getElementById("caption").style.opacity=t<speech?"1":"0";
+  document.getElementById("end").style.opacity=t<speech?"0":String(Math.min(1,(t-speech)/.2));
+}
+tl.to(clock,{time:total,duration:total,ease:"none",onUpdate:()=>drawAt(clock.time)},0);
+window.addEventListener("hf-seek",e=>{const t=e.detail?.time;if(Number.isFinite(t))drawAt(t);});
+drawAt(0);
+window.__timelines.main=tl;
+</script></body></html>

@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.hyperframes/
+output/
+examples/*/assets/*.wav
+examples/*/assets/*.mp3
+
+# Generated integration entry point (template is the source)
+examples/integrated/index.html
+examples/integrated/assets/voice/
+
+examples/scenes/index.html
+examples/scenes/assets/voice/
+
+examples/diorama/index.html
+examples/diorama/assets/voice/
+examples/diorama/assets/diorama.bundle.js
+voice-output/
