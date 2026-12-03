@@ -1,0 +1,74 @@
+name: Three.js diorama and Gemini scene timing smoke test
+on:
+  push:
+    branches: [development/v0.1.0]
+    paths: ['.github/workflows/diorama-smoke.yml', 'examples/diorama/scenes.json']
+permissions:
+  contents: read
+concurrency:
+  group: diorama-smoke-development
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate three public narration clips (no paid fallback)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/scene_voice.py examples/diorama/scenes.json voice-output --engine gemini --confirm-free-tier
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diorama-voice
+          path: voice-output/
+          retention-days: 3
+          if-no-files-found: error
+  render:
+    needs: voice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+      HYPERFRAMES_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: diorama-voice
+          path: examples/diorama/assets/voice
+      - name: Prepare measured timeline
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 tools/prepare_scenes.py examples/diorama examples/diorama/assets/voice
+      - name: Build local Three.js CPU renderer bundle
+        working-directory: examples/diorama
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Check and snapshot every scene
+        working-directory: examples/diorama
+        run: |
+          npm run check
+          TIMES=$(python3 -c 'import json; t=json.load(open("output/timing.json")); print(",".join(str(round((s["start"]+s["end"])/2,3)) for s in t["scenes"]))')
+          npx --no-install hyperframes snapshot --at "$TIMES" --output output/storyboard
+      - name: Render and validate MP4
+        working-directory: examples/diorama
+        run: |
+          npm run render
+          ffprobe -v error -show_streams -show_format -of json output/demo.mp4 > output/probe.json
+          python3 -c 'import json; p=json.load(open("output/probe.json")); t=json.load(open("output/timing.json")); assert len(t["scenes"])==3; assert all(s["duration"]>0 for s in t["scenes"]); assert any(s.get("codec_type")=="video" and s.get("width")==1080 and s.get("height")==1920 for s in p["streams"]); assert any(s.get("codec_type")=="audio" for s in p["streams"]); assert abs(float(p["format"]["duration"])-t["video_seconds"])<0.5'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diorama-validation
+          path: examples/diorama/output/
+          retention-days: 3
+          if-no-files-found: warn

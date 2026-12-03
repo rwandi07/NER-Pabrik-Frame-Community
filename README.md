@@ -15,12 +15,13 @@ A beginner-oriented, AI-agnostic workflow for creating code-based motion graphic
 - [Free-tier guardrails](docs/FREE-TIER.md)
 - [Security](SECURITY.md)
 - [Measured scene timing (development)](docs/SCENE-TIMING.md)
+- [3D diorama (development)](docs/DIORAMA.md)
 
 ## Pipeline
 
 Idea → script approval → voice and actual timings → storyboard approval → animation code → captions and original synthesized music → preview/check → MP4 → final review.
 
-The original 12-second no-key rendering demo and isolated Gemini narration smoke test passed and were approved by the maintainer. The integration smoke test also passed and was approved by the maintainer. A multi-scene timing implementation with offline eSpeak NG fallback is now in testing; it uses no Gemini calls in CI. Gemini multi-scene validation, reusable 3D templates, and a 60-second end-to-end free-account trial are pending. No personal NER production assets are included.
+The original 12-second no-key rendering demo and isolated Gemini narration smoke test passed and were approved by the maintainer. The integration smoke test also passed and was approved by the maintainer. Multi-scene timing with offline eSpeak NG fallback passed. A Three.js CPU-rendered 3D diorama with separate Gemini narration clips is in testing. The WebGL path, reusable templates and 60-second end-to-end free-account trial remain pending. No personal NER production assets are included.
 
 ## Tools
 

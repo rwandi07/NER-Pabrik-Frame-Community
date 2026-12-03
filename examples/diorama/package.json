@@ -1,0 +1,17 @@
+{
+  "name": "ner-community-diorama",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "hyperframes check",
+    "snapshot": "hyperframes snapshot --at 1,5,9 --output output/storyboard",
+    "render": "hyperframes render -o output/demo.mp4",
+    "build": "esbuild diorama.js --bundle --format=iife --platform=browser --outfile=assets/diorama.bundle.js"
+  },
+  "dependencies": {
+    "hyperframes": "0.9.104",
+    "gsap": "3.13.0",
+    "three": "0.180.0",
+    "esbuild": "0.25.11"
+  }
+}

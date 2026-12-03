@@ -15,3 +15,8 @@ examples/integrated/assets/voice/
 
 examples/scenes/index.html
 examples/scenes/assets/voice/
+
+examples/diorama/index.html
+examples/diorama/assets/voice/
+examples/diorama/assets/diorama.bundle.js
+voice-output/
