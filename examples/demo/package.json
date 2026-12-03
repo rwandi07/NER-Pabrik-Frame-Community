@@ -1,0 +1,14 @@
+{
+  "name": "ner-community-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "hyperframes check",
+    "snapshot": "hyperframes snapshot --at 1,5,9 --output output/storyboard",
+    "render": "hyperframes render -o output/demo.mp4"
+  },
+  "dependencies": {
+    "hyperframes": "0.9.104",
+    "gsap": "3.13.0"
+  }
+}

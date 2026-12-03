@@ -1,0 +1,50 @@
+name: Demo smoke test (development)
+on:
+  push:
+    branches: [development/v0.1.0]
+    paths: ['examples/demo/**', 'tools/generate_music.py', '.github/workflows/demo-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: demo-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: examples/demo
+    env:
+      CI: 'true'
+      HYPERFRAMES_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install example dependencies
+        run: |
+          npm install --no-audit --no-fund
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          mkdir -p output
+      - name: Synthesize original music
+        run: python3 ../../tools/generate_music.py assets/music.wav 12
+      - name: Check and snapshot
+        run: |
+          npm run check
+          npm run snapshot
+      - name: Render
+        run: npm run render
+      - name: Validate MP4
+        run: |
+          ffprobe -v error -show_streams -show_format -of json output/demo.mp4 > output/probe.json
+          python3 -c 'import json; p=json.load(open("output/probe.json")); assert any(s.get("codec_type")=="video" and s.get("width")==1080 and s.get("height")==1920 for s in p["streams"]); assert any(s.get("codec_type")=="audio" for s in p["streams"]); assert abs(float(p["format"]["duration"])-12)<0.5'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-validation
+          path: examples/demo/output/
+          retention-days: 3
+          if-no-files-found: warn
