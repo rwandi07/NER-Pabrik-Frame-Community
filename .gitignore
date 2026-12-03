@@ -12,3 +12,6 @@ examples/*/assets/*.mp3
 # Generated integration entry point (template is the source)
 examples/integrated/index.html
 examples/integrated/assets/voice/
+
+examples/scenes/index.html
+examples/scenes/assets/voice/

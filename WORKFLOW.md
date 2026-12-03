@@ -15,8 +15,9 @@
 - [x] Confirm CI smoke test and inspect artifact (user approved)
 - [x] Gemini TTS single-segment smoke test and user voice approval (billing verification pending)
 - [ ] Local TTS fallback
-- [ ] Verify integration smoke test: measured segment caption, synthesized music and audio mix
-- [ ] Per-sentence/word timing and reusable caption automation
+- [x] Verify integration smoke test: measured segment caption, synthesized music and audio mix (CI passed, user approved)
+- [ ] Verify multi-scene measured timing and offline voice smoke test (implementation added)
+- [ ] Verify optional Gemini multi-scene route and finer caption timing
 - [ ] Storyboard approval and reusable templates, including 3D
 - [ ] Full 60-second 1080 × 1920 zero-cost test
 - [ ] Dependency and project license review before release

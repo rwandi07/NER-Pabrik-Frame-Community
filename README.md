@@ -14,12 +14,13 @@ A beginner-oriented, AI-agnostic workflow for creating code-based motion graphic
 - [Production workflow](WORKFLOW.md)
 - [Free-tier guardrails](docs/FREE-TIER.md)
 - [Security](SECURITY.md)
+- [Measured scene timing (development)](docs/SCENE-TIMING.md)
 
 ## Pipeline
 
 Idea → script approval → voice and actual timings → storyboard approval → animation code → captions and original synthesized music → preview/check → MP4 → final review.
 
-The original 12-second no-key rendering demo and isolated Gemini narration smoke test passed and were approved by the maintainer. The integration smoke test reuses the public voice artifact to validate measured segment timing, caption and audio mixing without another Gemini request. Multi-scene timing, reusable 3D templates, and a 60-second end-to-end free-account trial are still pending. No personal NER production assets are included.
+The original 12-second no-key rendering demo and isolated Gemini narration smoke test passed and were approved by the maintainer. The integration smoke test also passed and was approved by the maintainer. A multi-scene timing implementation with offline eSpeak NG fallback is now in testing; it uses no Gemini calls in CI. Gemini multi-scene validation, reusable 3D templates, and a 60-second end-to-end free-account trial are pending. No personal NER production assets are included.
 
 ## Tools
 
