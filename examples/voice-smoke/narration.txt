@@ -1,0 +1,1 @@
+Sebuah ide sederhana dapat berubah menjadi animasi. Dengan kode, kita bisa mengatur setiap gerakan, warna, dan suara.

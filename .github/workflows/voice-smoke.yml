@@ -1,0 +1,29 @@
+name: Gemini TTS smoke test (development)
+on:
+  push:
+    branches: [development/v0.1.0]
+    paths: ['tools/generate_voice.py', '.github/workflows/voice-smoke.yml', 'examples/voice-smoke/narration.txt']
+permissions:
+  contents: read
+concurrency:
+  group: voice-smoke-development
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate one public sample (no paid fallback)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/generate_voice.py examples/voice-smoke/narration.txt output/narration.wav
+      - name: Upload public test narration and measured timing
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-validation
+          path: output/
+          retention-days: 3
+          if-no-files-found: error
