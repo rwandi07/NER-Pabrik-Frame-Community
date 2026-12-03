@@ -12,9 +12,11 @@
 
 - [x] Clean repository and AI-agnostic instructions
 - [x] Original no-key 2D demo and synthesized music script (implementation)
-- [ ] Confirm CI smoke test and inspect artifact
-- [ ] Gemini TTS automation on a free account, plus local fallback
-- [ ] Timing/caption automation and audio mixing
+- [x] Confirm CI smoke test and inspect artifact (user approved)
+- [x] Gemini TTS single-segment smoke test and user voice approval (billing verification pending)
+- [ ] Local TTS fallback
+- [ ] Verify integration smoke test: measured segment caption, synthesized music and audio mix
+- [ ] Per-sentence/word timing and reusable caption automation
 - [ ] Storyboard approval and reusable templates, including 3D
 - [ ] Full 60-second 1080 × 1920 zero-cost test
 - [ ] Dependency and project license review before release

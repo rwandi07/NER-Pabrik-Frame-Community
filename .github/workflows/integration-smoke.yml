@@ -1,0 +1,59 @@
+name: Audio visual integration smoke test
+on:
+  push:
+    branches: [development/v0.1.0]
+    paths: ['examples/integrated/**', 'tools/prepare_integrated.py', '.github/workflows/integration-smoke.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: integration-smoke-development
+  cancel-in-progress: true
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: 'true'
+      HYPERFRAMES_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve approved public TTS sample
+        uses: actions/download-artifact@v4
+        with:
+          name: voice-validation
+          run-id: 47066373081
+          github-token: ${{ github.token }}
+          path: examples/integrated/assets/voice
+      - name: Prepare voice timing and music mix
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 tools/prepare_integrated.py examples/integrated examples/integrated/assets/voice
+      - name: Install dependencies
+        working-directory: examples/integrated
+        run: npm install --no-audit --no-fund
+      - name: Validate and preview
+        working-directory: examples/integrated
+        run: |
+          npm run check
+          npx --no-install hyperframes snapshot --at 0.5,2 --output output/storyboard
+      - name: Render video
+        working-directory: examples/integrated
+        run: npm run render
+      - name: Validate MP4 and duration
+        working-directory: examples/integrated
+        run: |
+          ffprobe -v error -show_streams -show_format -of json output/demo.mp4 > output/probe.json
+          python3 -c 'import json; p=json.load(open("output/probe.json")); t=json.load(open("output/timing.json")); assert any(s.get("codec_type")=="video" and s.get("width")==1080 and s.get("height")==1920 for s in p["streams"]); assert any(s.get("codec_type")=="audio" for s in p["streams"]); assert abs(float(p["format"]["duration"])-t["video_seconds"])<0.5'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-validation
+          path: examples/integrated/output/
+          retention-days: 3
+          if-no-files-found: warn

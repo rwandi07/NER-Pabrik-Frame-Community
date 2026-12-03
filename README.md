@@ -19,7 +19,7 @@ A beginner-oriented, AI-agnostic workflow for creating code-based motion graphic
 
 Idea → script approval → voice and actual timings → storyboard approval → animation code → captions and original synthesized music → preview/check → MP4 → final review.
 
-The first development milestone is an original 12-second 2D sample, with synthesized audio and a no-key rendering smoke test. Gemini narration, per-scene synchronization, reusable 3D templates, and a 60-second end-to-end free-account trial follow. No personal NER production assets are included.
+The original 12-second no-key rendering demo and isolated Gemini narration smoke test passed and were approved by the maintainer. The integration smoke test reuses the public voice artifact to validate measured segment timing, caption and audio mixing without another Gemini request. Multi-scene timing, reusable 3D templates, and a 60-second end-to-end free-account trial are still pending. No personal NER production assets are included.
 
 ## Tools
 
