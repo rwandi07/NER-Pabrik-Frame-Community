@@ -18,7 +18,7 @@ def prepare(folder, voice_dir):
     text = info["text"].strip()
     if not text or len(text) > 250:
         raise ValueError("Demo caption must fit one readable segment")
-    total = math.ceil((speech + 1.0) * 30) / 30
+    total = math.ceil((speech + 2.5) * 30) / 30
     assets = folder / "assets"
     assets.mkdir(exist_ok=True)
     output = folder / "output"
@@ -28,7 +28,7 @@ def prepare(folder, voice_dir):
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(wav), "-i", str(assets / "music.wav"),
         "-filter_complex", "[0:a]volume=1,apad[v];[1:a]volume=0.22[m];[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]",
         "-map", "[a]", "-t", str(total), "-ar", "48000", "-ac", "2", str(assets / "mix.wav")], check=True)
-    template = (folder / "template.html").read_text(encoding="utf-8")
+    template = (folder / "template.html.txt").read_text(encoding="utf-8")
     (folder / "index.html").write_text(template.replace("__TOTAL__", str(total)).replace("__SPEECH__", str(speech)).replace("__CAPTION__", html.escape(text)), encoding="utf-8")
     (output / "timing.json").write_text(json.dumps({"speech_seconds":speech,"video_seconds":total,"caption_segments":[{"start":0,"end":speech,"text":text}]},ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"Speech {speech:.3f}s; video {total:.3f}s; one measured caption segment.")

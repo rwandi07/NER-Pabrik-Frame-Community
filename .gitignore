@@ -8,3 +8,7 @@ __pycache__/
 output/
 examples/*/assets/*.wav
 examples/*/assets/*.mp3
+
+# Generated integration entry point (template is the source)
+examples/integrated/index.html
+examples/integrated/assets/voice/
