@@ -1,0 +1,304 @@
+{
+ "W": [
+  [
+   0.085,
+   3.792
+  ],
+  [
+   4.264,
+   11.67
+  ],
+  [
+   12.142,
+   23.764
+  ],
+  [
+   24.236,
+   34.302
+  ],
+  [
+   34.774,
+   39.283
+  ],
+  [
+   39.755,
+   47.17
+  ],
+  [
+   47.642,
+   55.057
+  ],
+  [
+   55.528,
+   57.585
+  ]
+ ],
+ "CAP": [
+  {
+   "a": 0.005,
+   "b": 1.9,
+   "baris": [
+    "Makin bersinar di kantor,"
+   ]
+  },
+  {
+   "a": 1.9,
+   "b": 4.184,
+   "baris": [
+    "kok malah makin",
+    "dijauhi atasan?"
+   ]
+  },
+  {
+   "a": 4.184,
+   "b": 6.35,
+   "baris": [
+    "Buat atasanmu merasa unggul."
+   ]
+  },
+  {
+   "a": 6.35,
+   "b": 9.043,
+   "baris": [
+    "Pamer bakat berlebihan",
+    "tidak membuatnya terkesan,"
+   ]
+  },
+  {
+   "a": 9.043,
+   "b": 12.062,
+   "baris": [
+    "justru memancing rasa",
+    "takut dan tidak aman."
+   ]
+  },
+  {
+   "a": 12.062,
+   "b": 14.98,
+   "baris": [
+    "Prancis, tahun 1661."
+   ]
+  },
+  {
+   "a": 14.98,
+   "b": 16.952,
+   "baris": [
+    "Nicolas Fouquet,",
+    "menteri keuangan"
+   ]
+  },
+  {
+   "a": 16.952,
+   "b": 18.719,
+   "baris": [
+    "Raja Louis XIV,"
+   ]
+  },
+  {
+   "a": 18.719,
+   "b": 20.996,
+   "baris": [
+    "menggelar pesta",
+    "termegah di istananya,"
+   ]
+  },
+  {
+   "a": 20.996,
+   "b": 24.156,
+   "baris": [
+    "Vaux-le-Vicomte, untuk",
+    "menghormati sang raja."
+   ]
+  },
+  {
+   "a": 24.156,
+   "b": 25.241,
+   "baris": [
+    "Ada jamuan, pertunjukan,"
+   ]
+  },
+  {
+   "a": 25.241,
+   "b": 27.366,
+   "baris": [
+    "dan kembang api."
+   ]
+  },
+  {
+   "a": 27.366,
+   "b": 29.118,
+   "baris": [
+    "Ia ingin raja terkesan."
+   ]
+  },
+  {
+   "a": 29.118,
+   "b": 30.505,
+   "baris": [
+    "Tapi yang raja lihat:"
+   ]
+  },
+  {
+   "a": 30.505,
+   "b": 33.056,
+   "baris": [
+    "seorang menteri",
+    "yang lebih gemerlap"
+   ]
+  },
+  {
+   "a": 33.056,
+   "b": 34.694,
+   "baris": [
+    "dari rajanya sendiri."
+   ]
+  },
+  {
+   "a": 34.694,
+   "b": 35.987,
+   "baris": [
+    "Tiga minggu kemudian,"
+   ]
+  },
+  {
+   "a": 35.987,
+   "b": 37.551,
+   "baris": [
+    "Fouquet ditangkap,",
+    "dan menghabiskan"
+   ]
+  },
+  {
+   "a": 37.551,
+   "b": 39.675,
+   "baris": [
+    "sisa hidupnya di penjara."
+   ]
+  },
+  {
+   "a": 39.675,
+   "b": 42.043,
+   "baris": [
+    "Kata Voltaire:",
+    "pukul enam sore,"
+   ]
+  },
+  {
+   "a": 42.043,
+   "b": 44.355,
+   "baris": [
+    "Fouquet bagaikan",
+    "raja Prancis."
+   ]
+  },
+  {
+   "a": 44.355,
+   "b": 45.867,
+   "baris": [
+    "Pukul dua dini hari,"
+   ]
+  },
+  {
+   "a": 45.867,
+   "b": 47.562,
+   "baris": [
+    "ia bukan siapa-siapa."
+   ]
+  },
+  {
+   "a": 47.562,
+   "b": 50.349,
+   "baris": [
+    "Di langit hanya",
+    "ada satu matahari."
+   ]
+  },
+  {
+   "a": 50.349,
+   "b": 51.885,
+   "baris": [
+    "Jangan halangi sinarnya."
+   ]
+  },
+  {
+   "a": 51.885,
+   "b": 53.331,
+   "baris": [
+    "Biarkan dirimu meredup,"
+   ]
+  },
+  {
+   "a": 53.331,
+   "b": 55.448,
+   "baris": [
+    "dan bantu cahayanya",
+    "makin terang."
+   ]
+  },
+  {
+   "a": 55.448,
+   "b": 57.985,
+   "baris": [
+    "Bersinarlah, tapi",
+    "jangan menyilaukan."
+   ]
+  }
+ ],
+ "T": {
+  "kamu": 0.3,
+  "atasan": 0.6,
+  "sinar": 0.275,
+  "jauh": 2.616,
+  "peringatan": 1.0,
+  "unggul": 5.339,
+  "pamer": 5.824,
+  "takut": 10.195,
+  "istana": 11.992,
+  "pita3": 12.142,
+  "fouquet": 14.614,
+  "pesta": 18.965,
+  "kembang": 25.949,
+  "raja": 27.052,
+  "lihat": 28.965,
+  "pita5": 34.774,
+  "tangkap": 36.204,
+  "penjara": 38.548,
+  "jam1": 40.614,
+  "jam2": 44.004,
+  "matahari": 48.61,
+  "redup": 51.245,
+  "terang": 53.933,
+  "akhir1": 55.428,
+  "akhir2": 56.151,
+  "kredit": 57.885
+ },
+ "S": {
+  "P1": 0.0,
+  "P3": 11.692,
+  "P5": 34.324,
+  "P6": 39.305,
+  "P7": 47.192,
+  "P8": 55.078,
+  "Z": 66.09
+ },
+ "T_END": 57.885,
+ "DUR": 61.09,
+ "TEKAN": [
+  "1661",
+  "aman",
+  "bersinar",
+  "ditangkap",
+  "fouquet",
+  "gemerlap",
+  "matahari",
+  "menyilaukan",
+  "meredup",
+  "penjara",
+  "pesta",
+  "raja",
+  "takut",
+  "terang",
+  "unggul",
+  "voltaire"
+ ]
+}

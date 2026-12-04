@@ -1,0 +1,306 @@
+{
+ "dur": 89.94,
+ "judul": {
+  "teks": "Petak Umpet",
+  "info": "Terinspirasi dari cerita nyata"
+ },
+ "scenes": [
+  {
+   "id": "kampung",
+   "type": "kampung",
+   "t0": 0,
+   "p": {
+    "judul": 1
+   },
+   "t1": 9.5
+  },
+  {
+   "id": "ayun",
+   "type": "ayun",
+   "t0": 9.5,
+   "p": {},
+   "t1": 21.85
+  },
+  {
+   "id": "syair",
+   "type": "syair",
+   "t0": 21.85,
+   "p": {},
+   "t1": 38.303
+  },
+  {
+   "id": "kain",
+   "type": "kain",
+   "t0": 38.303,
+   "p": {},
+   "t1": 50.583
+  },
+  {
+   "id": "lari",
+   "type": "lari",
+   "t0": 50.583,
+   "p": {
+    "run": 5.079999999999998
+   },
+   "t1": 57.703
+  },
+  {
+   "id": "bangun",
+   "type": "bangun",
+   "t0": 57.703,
+   "p": {
+    "crawl": 3.220000000000006
+   },
+   "t1": 64.353
+  },
+  {
+   "id": "tiang",
+   "type": "tiang",
+   "t0": 64.353,
+   "p": {},
+   "t1": 66.933
+  },
+  {
+   "id": "monyet",
+   "type": "monyet",
+   "t0": 66.933,
+   "p": {},
+   "t1": 71.273
+  },
+  {
+   "id": "temu",
+   "type": "temu",
+   "t0": 71.273,
+   "p": {},
+   "t1": 73.543
+  },
+  {
+   "id": "kolong",
+   "type": "kolong",
+   "t0": 73.543,
+   "p": {
+    "ibu": 3.8799999999999955
+   },
+   "t1": 80.113
+  },
+  {
+   "id": "celah",
+   "type": "celah",
+   "t0": 80.113,
+   "p": {
+    "stop": 4.049999999999997
+   },
+   "t1": 85.743
+  },
+  {
+   "id": "tingkit",
+   "type": "syair",
+   "t0": 85.743,
+   "p": {
+    "mode": "tingkit"
+   },
+   "t1": 88.043
+  },
+  {
+   "id": "tamat",
+   "type": "hitam",
+   "t0": 88.043,
+   "p": {
+    "teks": "Bersambung…"
+   },
+   "t1": 89.94
+  }
+ ],
+ "caps": [
+  [
+   0.6,
+   4.0,
+   "Ibuku pernah bercerita tentang permainan"
+  ],
+  [
+   4.0,
+   6.21,
+   "masa kecilnya di kampung."
+  ],
+  [
+   6.52,
+   9.25,
+   "Permainan yang sekarang tidak boleh dimainkan lagi."
+  ],
+  [
+   9.6,
+   10.57,
+   "Petak umpet."
+  ],
+  [
+   10.88,
+   12.99,
+   "Tapi yang jaga tidak menutup mata."
+  ],
+  [
+   13.18,
+   16.07,
+   "Kepalanya dikerudungi kain behalai,"
+  ],
+  [
+   16.17,
+   18.68,
+   "lalu tubuhnya diayun pelan,"
+  ],
+  [
+   18.97,
+   21.4,
+   "sementara anak-anak lain menyanyikan syair."
+  ],
+  [
+   22.05,
+   25.26,
+   "Syairnya tidak akan kunyanyikan di sini."
+  ],
+  [
+   25.81,
+   27.04,
+   "Ibuku melarang."
+  ],
+  [
+   27.59,
+   28.54,
+   "Katanya,"
+  ],
+  [
+   29.09,
+   32.22,
+   "syair itu tidak boleh dinyanyikan di malam hari..."
+  ],
+  [
+   33.07,
+   37.753,
+   "dan kau tidak tahu kapan orang akan mendengarkannya."
+  ],
+  [
+   38.503,
+   40.293,
+   "Tidak ada yang tahu arti syair itu."
+  ],
+  [
+   40.583,
+   43.233,
+   "Ibuku masih ingat bait pertama dan terakhirnya."
+  ],
+  [
+   43.523,
+   44.893,
+   "Tapi bait kedua,"
+  ],
+  [
+   45.243,
+   47.213,
+   "ia tidak pernah mau mengucapkannya."
+  ],
+  [
+   47.503,
+   48.453,
+   "Katanya,"
+  ],
+  [
+   48.723,
+   50.233,
+   "bait itulah yang memanggil."
+  ],
+  [
+   50.783,
+   51.773,
+   "Malam itu,"
+  ],
+  [
+   52.083,
+   53.353,
+   "yang jaga adalah Iyan."
+  ],
+  [
+   53.663,
+   55.353,
+   "Begitu napasnya mulai berat,"
+  ],
+  [
+   55.663,
+   57.253,
+   "anak-anak berlari bersembunyi."
+  ],
+  [
+   57.903,
+   58.933,
+   "Lalu Iyan bangun."
+  ],
+  [
+   59.223,
+   60.413,
+   "Tapi dia tidak berjalan."
+  ],
+  [
+   60.923,
+   61.993,
+   "Dia merangkak."
+  ],
+  [
+   62.723,
+   63.973,
+   "Mengendus tanah."
+  ],
+  [
+   64.503,
+   66.533,
+   "Memanjat tiang rumah tanpa suara."
+  ],
+  [
+   67.083,
+   69.213,
+   "Orang kampung menyebutnya hantu monyet."
+  ],
+  [
+   69.503,
+   70.873,
+   "Dan dia mulai mencari."
+  ],
+  [
+   71.423,
+   73.333,
+   "Satu per satu anak ditemukan."
+  ],
+  [
+   73.643,
+   75.051,
+   "Sampai tinggal satu yang masih"
+  ],
+  [
+   75.051,
+   76.413,
+   "bersembunyi di kolong rumah."
+  ],
+  [
+   77.423,
+   78.193,
+   "Ibuku."
+  ],
+  [
+   78.643,
+   79.893,
+   "Ia menahan napas."
+  ],
+  [
+   80.263,
+   81.333,
+   "Dari celah papan,"
+  ],
+  [
+   81.623,
+   83.153,
+   "ia melihat kaki Iyan berhenti..."
+  ],
+  [
+   84.163,
+   85.393,
+   "tepat di depannya."
+  ]
+ ]
+}
