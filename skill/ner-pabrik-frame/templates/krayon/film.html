@@ -1,0 +1,350 @@
+<template>
+  <style>
+    @font-face { font-family: "Patrick Hand SC"; src: url("assets/fonts/patrick-hand-sc-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/patrick-hand-latin-400-normal.woff2") format("woff2"); }
+    #krayon-root { position: absolute; inset: 0; background: #fbf7ee; overflow: hidden; }
+    #kr-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #kr-svg .sc { font-family: "Patrick Hand SC", sans-serif; }
+    #kr-svg .ph { font-family: "Patrick Hand", sans-serif; }
+  </style>
+  <div id="krayon-root" data-composition-id="krayon" data-width="1080" data-height="1920" data-duration="__DUR__">
+    <svg id="kr-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+      <defs id="kr-defs">
+        <filter id="kr-krayon" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="m" />
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="t" />
+          <feDisplacementMap in="t" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <clipPath id="kr-klip-foto"><rect x="310" y="660" width="460" height="540" rx="30" /></clipPath>
+      </defs>
+      <image href="assets/img/kertas.jpg" x="0" y="0" width="1080" height="1920" />
+      <g id="kr-seni" filter="url(#kr-krayon)"></g>
+      <g id="kr-atas"></g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const DATA = /*DATA*/null;
+      const KX = Object.assign({ instansi1: "Nama Instansi", instansi2: "Daerah", slogan: "Slogan Kampanye", nama: "Nama Pimpinan", jabatan: "Jabatan Pimpinan" }, DATA.KLIEN || {});
+      const { T, S, T_END, DUR } = DATA;
+      const NS = "http://www.w3.org/2000/svg";
+      const SVG = document.getElementById("kr-svg"), SENI = document.getElementById("kr-seni"), ATAS = document.getElementById("kr-atas"), DEFS = document.getElementById("kr-defs");
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+      const outC = (x) => 1 - Math.pow(1 - x, 3);
+      const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const outBack = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const rc = rough.svg(SVG);
+      const GARIS = "#3b3346", KULIT = "#f2c08f", MERAH = "#d1495b", HIJAU = "#2a9d8f", UNGU = "#5a3d8a";
+      const DASAR = { stroke: GARIS, strokeWidth: 3.2, roughness: 1.7, bowing: 1.4, fillStyle: "hachure", hachureGap: 6.5, fillWeight: 3.6, hachureAngle: -38 };
+      const semua = [];
+      function k(parent, jenis, args, o = {}) {
+        const g = el("g", {}, parent), versi = [];
+        for (let s = 1; s <= 3; s++) { const opt = { ...DASAR, ...o, seed: s * 7 + semua.length };
+          const n = jenis === "path" ? rc.path(args, opt) : jenis === "circle" ? rc.circle(...args, opt) : jenis === "ellipse" ? rc.ellipse(...args, opt)
+            : jenis === "rect" ? rc.rectangle(...args, opt) : jenis === "polygon" ? rc.polygon(args, opt) : rc.line(...args, opt);
+          g.appendChild(n); versi.push(n); }
+        semua.push(versi); return g;
+      }
+      const tulis = (parent, x, y, s, size, fill, cls = "ph", anchor = "middle") => { const e = el("text", { x, y, "font-size": size, fill, "text-anchor": anchor, class: cls }, parent); e.textContent = s; return e; };
+      const pasList = [];
+      const pas = (e, w) => { const l = e.getComputedTextLength(); if (l > w) e.setAttribute("font-size", (parseFloat(e.getAttribute("font-size")) * w / l).toFixed(1)); };
+      let nK = 0;
+      // objek "diwarnai" dari kiri ke kanan
+      function objek(parent, x, y, w, h) { const id = "kr-k" + nK++; const cp = el("clipPath", { id }, DEFS);
+        const r = el("rect", { x: x - 20, y: y - 20, width: 0, height: h + 40 }, cp);
+        return { g: el("g", { "clip-path": `url(#${id})` }, parent), r, w: w + 40 }; }
+      const warnai = (o, t, a, d = 0.6) => o.r.setAttribute("width", (o.w * outC(seg(t, a, a + d))).toFixed(1));
+      const P = (parent, cx, cy) => ({ g: el("g", { transform: "scale(0)" }, parent), cx, cy });
+      const pop = (o, t, a, d = 0.4, extra = "") => { const p = seg(t, a, a + d); o.g.style.display = p > 0 ? "" : "none";
+        o.g.setAttribute("transform", `translate(${o.cx} ${o.cy}) scale(${outBack(p).toFixed(3)})${extra}`); return p; };
+      const tetesP = "M 0 -26 C -16 0 -14 18 0 18 C 14 18 16 0 0 -26 Z";
+      const hatiP = "M 0 18 C -40 -8 -26 -40 0 -20 C 26 -40 40 -8 0 18 Z";
+
+      // ---------- tokoh krayon (kaki di y=0, tinggi ±280) ----------
+      function orang(parent, o = {}) {
+        const g = el("g", {}, parent);
+        const kl = o.kulit || KULIT;
+        k(g, "path", "M -14 -14 L -16 4 M 14 -14 L 16 4", { strokeWidth: 6 });
+        k(g, "path", o.hamil ? "M -32 -170 C -50 -110 -54 -50 -50 -12 L 50 -12 C 72 -60 84 -110 60 -140 C 50 -152 40 -160 32 -170 Z" : "M -32 -170 L -46 -12 L 46 -12 L 32 -170 Z", { fill: o.baju || "#9b5de5", hachureAngle: -55 });
+        if (o.jas) { k(g, "path", "M -34 -170 L -48 -12 L -8 -12 L -4 -150 Z M 34 -170 L 48 -12 L 8 -12 L 4 -150 Z", { fill: "#ffffff", fillStyle: "solid" });
+          k(g, "path", "M -16 -160 C -20 -110 20 -110 16 -160 M 0 -122 L 0 -100", { stroke: "#555", strokeWidth: 4 }); k(g, "circle", [0, -96, 12], { fill: "#9aa2ad", fillStyle: "solid" }); }
+        const lka = el("g", { transform: "translate(30 -160)" }, g), lki = el("g", { transform: "translate(-30 -160)" }, g);
+        k(lka, "path", o.peluk ? "M 0 0 C 10 40 -10 70 -40 74" : "M 0 0 L 18 70", { stroke: kl, strokeWidth: 12 });
+        k(lki, "path", o.peluk ? "M 0 0 C -10 40 10 70 40 74" : "M 0 0 L -18 70", { stroke: kl, strokeWidth: 12 });
+        const kp = el("g", { transform: "translate(0 -214)" }, g);
+        if (o.sanggul) k(kp, "circle", [2, -60, 40], { fill: o.rambut || "#5a3825", hachureGap: 4 });
+        k(kp, "circle", [0, 0, 92], { fill: kl, hachureGap: 4.5 });
+        k(kp, "path", "M -46 -4 C -50 -56 46 -58 46 -6 C 30 -30 -30 -30 -46 -4 Z", { fill: o.rambut || "#2b2118", hachureGap: 4 });
+        if (o.topi) { k(kp, "path", "M -30 -34 L -24 -60 L 24 -60 L 30 -34 Z", { fill: "#ffffff", fillStyle: "solid" }); k(kp, "path", "M -5 -48 L 5 -48 M 0 -53 L 0 -43", { stroke: MERAH, strokeWidth: 3 }); }
+        k(kp, "path", "M -15 -2 l 0 6 M 15 -2 l 0 6 M -12 18 C -4 26 4 26 12 18", { strokeWidth: 4 });
+        return { g, lka, lki, kp };
+      }
+      function bayi(parent, x, y, s = 1) { const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, parent);
+        k(g, "ellipse", [0, 10, 110, 70], { fill: "#fff3c4", hachureAngle: 20 }); k(g, "circle", [-34, 0, 50], { fill: KULIT, hachureGap: 4 });
+        k(g, "path", "M -44 -2 l 6 0 M -28 -2 l 6 0 M -40 12 C -36 16 -30 16 -26 12", { strokeWidth: 3 }); return g; }
+      function gedung(parent, x, y, s, teks1, teks2) { const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, parent);
+        k(g, "rect", [-170, -246, 340, 246], { fill: "#e3f2d0", hachureAngle: 30 }); k(g, "rect", [-184, -290, 368, 52], { fill: HIJAU });
+        k(g, "rect", [-140, -222, 240, 84], { fill: "#ffffff", fillStyle: "solid" }); k(g, "circle", [-104, -180, 40], { fill: "#ffffff", fillStyle: "solid", stroke: MERAH });
+        k(g, "path", "M -104 -196 L -104 -164 M -120 -180 L -88 -180", { stroke: MERAH, strokeWidth: 8 });
+        tulis(g, 10, teks2 ? -186 : -168, teks1, 30, "#2a7d6f", "sc"); if (teks2) tulis(g, 10, -150, teks2, 26, "#2a7d6f", "sc");
+        k(g, "rect", [-28, -104, 64, 104], { fill: "#8ecae6", hachureAngle: 80 }); k(g, "rect", [-130, -96, 64, 52], { fill: "#8ecae6" }); k(g, "rect", [90, -96, 64, 52], { fill: "#8ecae6" });
+        return g; }
+      function cek(parent, x, y, s = 1) { const g = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, parent);
+        k(g, "path", "M -22 0 L -6 18 L 26 -20", { stroke: "#2f9e44", strokeWidth: 9 }); return g; }
+      const tanahD = "M -20 1190 C 200 1170 420 1200 600 1186 C 780 1172 920 1196 1100 1182 L 1100 1330 L -20 1330 Z";
+      function tanah(parent) { k(parent, "path", tanahD, { fill: "#8fce6f", stroke: "#4f8f3a", hachureAngle: 20 });
+        [[90, 1250], [300, 1290], [560, 1270], [880, 1300], [1000, 1240]].forEach(([x, y]) => k(parent, "path", `M ${x} ${y} l 8 -26 l 8 26 l 8 -22 l 6 22`, { stroke: "#4f8f3a", strokeWidth: 3 })); }
+      function judulHal(parent, y, s, warna = UNGU, garis = "#ffd34e") { const g = el("g", {}, parent);
+        k(g, "path", `M 200 ${y + 22} C 380 ${y + 10} 700 ${y + 16} 880 ${y + 8}`, { stroke: garis, strokeWidth: 24, roughness: 2 });
+        const tx = tulis(g, 540, y, s, 82, warna, "sc"); pasList.push([tx, 880]); return g; }
+
+      // ---------- halaman ----------
+      const URUT = ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "Z"], HAL = {};
+      URUT.forEach((k2) => (HAL[k2] = el("g", {}, SENI)));
+
+      // ===== P1: sembilan bulan menanti =====
+      const H1 = HAL.P1;
+      const matahari = el("g", {}, H1);
+      k(matahari, "circle", [150, 700, 110], { fill: "#ffd34e", stroke: "#e9a23b", hachureAngle: 60 });
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; k(matahari, "line", [150 + Math.cos(a) * 75, 700 + Math.sin(a) * 75, 150 + Math.cos(a) * 105, 700 + Math.sin(a) * 105], { stroke: "#e9a23b", strokeWidth: 5 }); }
+      tanah(H1);
+      const judul1 = el("g", {}, H1);
+      k(judul1, "path", "M 170 520 C 360 506 700 512 910 504", { stroke: "#ffd34e", strokeWidth: 26, roughness: 2 });
+      tulis(judul1, 540, 490, "BERSALIN AMAN", 128, "#3a2e5c", "sc"); tulis(judul1, 540, 586, "di Fasilitas Kesehatan", 60, "#3a2e5c");
+      const rumah1 = objek(H1, 110, 840, 260, 360);
+      k(rumah1.g, "rect", [130, 965, 220, 228], { fill: "#f6b26b", hachureAngle: 50 }); k(rumah1.g, "polygon", [[105, 975], [240, 845], [375, 975]], { fill: MERAH });
+      k(rumah1.g, "rect", [218, 1070, 54, 122], { fill: "#8d5a3b", hachureAngle: 80 }); k(rumah1.g, "rect", [150, 1005, 50, 46], { fill: "#8ecae6" }); k(rumah1.g, "rect", [286, 1005, 50, 46], { fill: "#8ecae6" });
+      const ibu1 = objek(H1, 400, 760, 220, 450);
+      const ibu1T = orang(ibu1.g, { hamil: true, sanggul: true, rambut: "#5a3825", baju: "#9b5de5" }); ibu1T.g.setAttribute("transform", "translate(500 1200) scale(1.45)");
+      const kal = P(H1, 820, 930);
+      k(kal.g, "rect", [-120, -130, 240, 250], { fill: "#ffffff", fillStyle: "solid" }); k(kal.g, "rect", [-120, -130, 240, 60], { fill: MERAH });
+      [-70, 0, 70].forEach((x) => k(kal.g, "line", [x, -150, x, -110], { strokeWidth: 6 }));
+      tulis(kal.g, 0, 60, "9", 150, UNGU, "sc"); tulis(kal.g, 0, 110, "bulan", 40, GARIS);
+      const hati1 = [[640, 860], [990, 780], [700, 1000]].map(([x, y]) => { const o = P(H1, x, y); k(o.g, "path", hatiP, { fill: "#ef476f", hachureGap: 4, stroke: "#c0284f" }); return o; });
+
+      // ===== P2: wajib di faskes, bidan atau dokter =====
+      const H2 = HAL.P2;
+      tanah(H2);
+      const judul2 = P(H2, 540, 470); judulHal(el("g", { transform: "translate(-540 -470)" }, judul2.g), 470, "WAJIB DI FASKES");
+      const pkm2 = objek(H2, 350, 560, 380, 320);
+      gedung(pkm2.g, 540, 880, 1.0, "FASILITAS", "KESEHATAN");
+      const bidan2 = P(H2, 230, 1210); const bT = orang(bidan2.g, { baju: "#f7a8c4", topi: true, rambut: "#2b2118" }); bT.g.setAttribute("transform", "scale(1.4)");
+      const dokter2 = P(H2, 850, 1210); const dT = orang(dokter2.g, { baju: "#8ecae6", jas: true, rambut: "#3b2a20" }); dT.g.setAttribute("transform", "scale(1.45)");
+      const lbB = P(H2, 215, 760); tulis(lbB.g, 0, 0, "BIDAN", 64, MERAH, "sc"); cek(lbB.g, 120, -20, 1.4);
+      const lbD = P(H2, 830, 750); tulis(lbD.g, 0, 0, "DOKTER", 64, "#1d6fa5", "sc"); cek(lbD.g, 136, -20, 1.4);
+
+      // ===== P3: kenapa di faskes =====
+      const H3 = HAL.P3;
+      const judul3 = judulHal(H3, 470, "KENAPA DI FASKES?");
+      const kartu3 = [0, 1, 2].map((i) => { const o = P(H3, 540, 640 + i * 250); k(o.g, "rect", [-420, -105, 840, 210], { fill: ["#e3f2d0", "#ffe3ec", "#dbeefa"][i], hachureAngle: 20, hachureGap: 9 }); return o; });
+      // alat bersih: sarung tangan + kilau
+      { const g = el("g", { transform: "translate(-280 0)" }, kartu3[0].g);
+        k(g, "path", "M -40 60 L -44 -10 L -50 -60 L -36 -62 L -28 -20 L -26 -76 L -12 -78 L -8 -24 L -4 -80 L 10 -80 L 12 -22 L 18 -70 L 32 -68 L 30 -10 L 50 -36 L 60 -26 L 34 40 L 30 60 Z", { fill: "#8ecae6", hachureGap: 4 });
+        [[60, -60], [-70, -40], [70, 30]].forEach(([x, y]) => k(g, "path", `M ${x} ${y - 16} L ${x + 4} ${y - 4} L ${x + 16} ${y} L ${x + 4} ${y + 4} L ${x} ${y + 16} L ${x - 4} ${y + 4} L ${x - 16} ${y} L ${x - 4} ${y - 4} Z`, { fill: "#ffd34e", hachureGap: 3, stroke: "#e9a23b" }));
+        tulis(kartu3[0].g, 80, 22, "Alat bersih", 70, GARIS); }
+      // dicatat: buku KIA + pensil
+      { const g = el("g", { transform: "translate(-280 0)" }, kartu3[1].g);
+        k(g, "rect", [-60, -80, 120, 160], { fill: "#f7a8c4", hachureAngle: 50 }); k(g, "rect", [-60, -80, 18, 160], { fill: "#e27a9a" }); tulis(g, 10, 10, "KIA", 46, "#3a2e5c", "sc");
+        k(g, "path", "M 50 70 L 100 -30 L 116 -22 L 66 78 Z", { fill: "#ffd34e", hachureGap: 3 }); k(g, "path", "M 50 70 L 66 78 L 54 88 Z", { fill: GARIS, fillStyle: "solid" });
+        tulis(kartu3[1].g, 80, 22, "Tercatat rapi", 70, GARIS); }
+      // dirujuk: ambulans
+      { const g = el("g", { transform: "translate(-280 6)" }, kartu3[2].g);
+        k(g, "rect", [-90, -60, 140, 100], { fill: "#ffffff", fillStyle: "solid" }); k(g, "path", "M 50 -40 L 90 -40 L 112 0 L 112 40 L 50 40 Z", { fill: "#ffffff", fillStyle: "solid" });
+        k(g, "rect", [64, -30, 30, 26], { fill: "#8ecae6" }); k(g, "path", "M -40 -30 L -40 10 M -60 -10 L -20 -10", { stroke: MERAH, strokeWidth: 8 });
+        k(g, "rect", [-90, 4, 202, 12], { fill: MERAH, fillStyle: "solid" }); k(g, "circle", [-50, 46, 40], { fill: GARIS }); k(g, "circle", [80, 46, 40], { fill: GARIS });
+        k(g, "rect", [-24, -76, 24, 16], { fill: "#4dabf7", fillStyle: "solid" });
+        tulis(kartu3[2].g, 80, 22, "Cepat dirujuk", 70, GARIS); }
+      const ambul = kartu3[2];
+
+      // ===== P4: ke puskesmas/faskes (nama dari KX.instansi2) =====
+      const H4 = HAL.P4;
+      tanah(H4);
+      const lb4 = P(H4, 540, 470); judulHal(el("g", { transform: "translate(-540 -470)" }, lb4.g), 470, "KEC. KAPUAS HULU", HIJAU);
+      k(H4, "rect", [130, 965, 220, 228], { fill: "#f6b26b", hachureAngle: 50 }); k(H4, "polygon", [[105, 975], [240, 845], [375, 975]], { fill: MERAH });
+      k(H4, "rect", [218, 1070, 54, 122], { fill: "#8d5a3b", hachureAngle: 80 }); k(H4, "rect", [150, 1005, 50, 46], { fill: "#8ecae6" });
+      const jalan = el("path", { d: "M 300 1240 C 450 1266 560 1254 640 1236 C 700 1224 770 1216 840 1218", fill: "none", stroke: "#d9b382", "stroke-width": 34, "stroke-linecap": "round" }, H4);
+      const garisJalan = el("path", { d: "M 300 1240 C 450 1266 560 1254 640 1236 C 700 1224 770 1216 840 1218", fill: "none", stroke: "#fff8e6", "stroke-width": 6, "stroke-dasharray": "18 16" }, H4);
+      const PJ = jalan.getTotalLength();
+      const pkm4 = objek(H4, 640, 880, 380, 320); gedung(pkm4.g, 830, 1195, 1.0, "PUSKESMAS", "SEI HANYO");
+      const ibu4 = orang(H4, { hamil: true, sanggul: true, rambut: "#5a3825", baju: "#9b5de5" });
+      const ayah4 = orang(H4, { baju: "#4dabf7", rambut: "#2b2118" });
+      const bidan4 = P(H4, 990, 1205); const b4 = orang(bidan4.g, { baju: "#f7a8c4", topi: true }); b4.g.setAttribute("transform", "scale(0.85)");
+      const panah4 = el("path", { d: "M 470 800 C 560 720 690 720 770 820", fill: "none", stroke: MERAH, "stroke-width": 7, "stroke-linecap": "round" }, H4);
+      const ujung4 = el("path", { d: "M 746 808 L 772 824 L 774 794", fill: "none", stroke: MERAH, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, H4);
+      const PP4 = panah4.getTotalLength();
+      const keSini = P(H4, 620, 720); tulis(keSini.g, 0, 0, "ke sini, Bu!", 54, MERAH);
+
+      // ===== P5: rencana persalinan =====
+      const H5 = HAL.P5;
+      const buku = P(H5, 540, 860);
+      k(buku.g, "rect", [-420, -420, 840, 840], { fill: "#ffffff", fillStyle: "solid" });
+      for (let y = -300; y <= 380; y += 60) k(buku.g, "line", [-400, y, 400, y], { stroke: "#a9c7e8", strokeWidth: 2, roughness: 0.8 });
+      k(buku.g, "line", [-320, -410, -320, 410], { stroke: "#f08a8a", strokeWidth: 3, roughness: 0.8 });
+      tulis(buku.g, 40, -330, "RENCANA PERSALINAN", 70, UNGU, "sc");
+      const ITEM = ["Tempat bersalin", "Pendamping", "Kendaraan", "Calon pendonor darah"];
+      const item5 = ITEM.map((s, i) => { const y = -200 + i * 170; const g = el("g", {}, buku.g);
+        k(g, "rect", [-380, y - 36, 64, 64], { fill: "#ffffff", fillStyle: "solid", strokeWidth: 4 });
+        const ik = el("g", { transform: `translate(-230 ${y - 4})` }, g);
+        if (i === 0) { k(ik, "rect", [-36, -24, 72, 54], { fill: "#e3f2d0" }); k(ik, "path", "M 0 -14 L 0 14 M -14 0 L 14 0", { stroke: MERAH, strokeWidth: 7 }); }
+        if (i === 1) { k(ik, "circle", [-16, -10, 30], { fill: KULIT }); k(ik, "circle", [18, -10, 30], { fill: KULIT }); k(ik, "path", "M -34 30 C -34 8 2 8 2 30 Z M 0 30 C 0 8 36 8 36 30 Z", { fill: "#4dabf7" }); }
+        if (i === 2) { k(ik, "circle", [-28, 18, 28], { fill: GARIS }); k(ik, "circle", [30, 18, 28], { fill: GARIS }); k(ik, "path", "M -28 18 L -6 -10 L 22 -10 L 30 18 M 10 -10 L 4 -28 L 18 -28", { strokeWidth: 6 }); k(ik, "path", "M -14 -10 L 18 -10 L 14 4 L -10 4 Z", { fill: MERAH }); }
+        if (i === 3) { k(ik, "path", tetesP, { fill: MERAH, hachureGap: 4 }); k(ik, "path", "M 26 -4 L 42 -4 M 34 -12 L 34 4", { stroke: MERAH, strokeWidth: 5 }); }
+        const tx = tulis(g, -170, y + 16, s, 60, GARIS, "ph", "start"); pasList.push([tx, 540]);
+        const c = el("g", {}, g); cek(c, -348, y - 8, 1.5);
+        return { g, c }; });
+
+      // ===== P6: tanda bahaya =====
+      const H6 = HAL.P6;
+      const judul6 = el("g", {}, H6);
+      k(judul6, "path", "M -50 40 L 0 -46 L 50 40 Z", { fill: "#ffd34e", stroke: "#e9a23b" }); k(judul6, "path", "M 0 -18 L 0 14 M 0 26 L 0 28", { strokeWidth: 8 });
+      tulis(judul6, 80, 26, "TANDA BAHAYA", 86, MERAH, "sc", "start");
+      const BHY = ["Perdarahan", "Ketuban pecah sebelum waktunya", "Gerakan janin berkurang"];
+      const bhy = BHY.map((s, i) => { const o = P(H6, 540, 620 + i * 175);
+        k(o.g, "rect", [-420, -72, 840, 144], { fill: "#ffe3e3", hachureGap: 9, hachureAngle: 20, stroke: MERAH });
+        const ik = el("g", { transform: "translate(-330 0)" }, o.g);
+        if (i === 0) k(ik, "path", tetesP, { fill: MERAH, hachureGap: 4 });
+        if (i === 1) { k(ik, "path", tetesP, { fill: "#4dabf7", hachureGap: 4 }); k(ik, "path", "M -30 20 C -44 30 -40 40 -30 40 M 30 20 C 44 30 40 40 30 40", { stroke: "#4dabf7", strokeWidth: 5 }); }
+        if (i === 2) { k(ik, "circle", [0, 0, 90], { fill: "#9b5de5", hachureGap: 5 }); k(ik, "path", "M 54 -24 L 54 24 M 40 10 L 54 26 L 68 10", { stroke: MERAH, strokeWidth: 6 }); }
+        const tx = tulis(o.g, -250, 20, s, 56, GARIS, "ph", "start"); pasList.push([tx, 640]); return o; });
+      const segera = P(H6, 540, 1200);
+      k(segera.g, "rect", [-360, -62, 720, 124], { fill: MERAH, fillStyle: "solid" });
+      tulis(segera.g, -20, 24, "SEGERA KE FASKES!", 66, "#ffffff", "sc");
+      k(segera.g, "path", "M 250 0 L 320 0 M 296 -22 L 322 0 L 296 22", { stroke: "#ffffff", strokeWidth: 8 });
+
+      // ===== P7: lahir dengan selamat =====
+      const H7 = HAL.P7;
+      tanah(H7);
+      const matahari7 = el("g", {}, H7);
+      k(matahari7, "circle", [920, 700, 110], { fill: "#ffd34e", stroke: "#e9a23b", hachureAngle: 60 });
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; k(matahari7, "line", [920 + Math.cos(a) * 75, 700 + Math.sin(a) * 75, 920 + Math.cos(a) * 105, 700 + Math.sin(a) * 105], { stroke: "#e9a23b", strokeWidth: 5 }); }
+      const kutip = objek(H7, 80, 400, 920, 220);
+      tulis(kutip.g, 540, 470, "Lahir di tangan yang tepat,", 74, UNGU);
+      tulis(kutip.g, 540, 560, "tumbuh dengan selamat.", 74, UNGU);
+      k(kutip.g, "path", "M 300 584 C 460 574 640 580 780 572", { stroke: "#ffd34e", strokeWidth: 18, roughness: 2 });
+      const kel = objek(H7, 200, 760, 700, 460);
+      const ibu7 = orang(kel.g, { sanggul: true, rambut: "#5a3825", baju: "#9b5de5", peluk: true }); ibu7.g.setAttribute("transform", "translate(460 1200) scale(1.4)");
+      const ayah7 = orang(kel.g, { baju: "#4dabf7", rambut: "#2b2118" }); ayah7.g.setAttribute("transform", "translate(700 1200) scale(1.5)");
+      bayi(kel.g, 470, 1010, 0.9);
+      const hati7 = [[300, 820], [600, 760], [820, 900], [360, 1000]].map(([x, y]) => { const o = P(H7, x, y); k(o.g, "path", hatiP, { fill: "#ef476f", hachureGap: 4, stroke: "#c0284f" }); return o; });
+
+      // ===== Z: penutup =====
+      const Z = HAL.Z;
+      const kartuLogo = P(ATAS, 540, 410);
+      el("rect", { x: -290, y: -110, width: 580, height: 220, rx: 24, fill: "#ffffff" }, kartuLogo.g);
+      el("image", { href: "assets/img/logo-1.png", x: -222, y: -95, width: 166, height: 190 }, kartuLogo.g);
+      el("image", { href: "assets/img/logo-2.png", x: 40, y: -98, width: 196, height: 196 }, kartuLogo.g);
+      const bingkaiLogo = P(Z, 540, 410); k(bingkaiLogo.g, "rect", [-290, -110, 580, 220], { strokeWidth: 4 });
+      const slogan = P(Z, 540, 586);
+      k(slogan.g, "path", "M -300 10 C -100 -4 120 6 300 -4", { stroke: "#ffd34e", strokeWidth: 60, roughness: 2.2 });
+      const tS = tulis(slogan.g, 0, 20, KX.slogan, 66, UNGU); pasList.push([tS, 580]);
+      const foto = el("g", {}, ATAS);
+      el("rect", { x: 310, y: 660, width: 460, height: 540, rx: 30, fill: "#e8f4fb" }, foto);
+      el("image", { href: "assets/img/foto-penutup.png", x: 340, y: 658, width: 400, height: 542, "clip-path": "url(#kr-klip-foto)" }, foto);
+      const bingkaiFoto = el("g", {}, Z); k(bingkaiFoto, "rect", [310, 660, 460, 540], { strokeWidth: 6, stroke: UNGU });
+      const nama = el("g", {}, Z); const tN = tulis(nama, 540, 1302, KX.nama, 64, GARIS); pasList.push([tN, 820]);
+      const jabatan = el("g", {}, Z); const tJ = tulis(jabatan, 540, 1370, KX.jabatan, 46, "#5a4a5e"); pasList.push([tJ, 820]);
+      const hatiZ = [[190, 420], [890, 400], [220, 960], [870, 980]].map(([x, y]) => { const o = P(Z, x, y); k(o.g, "path", hatiP, { fill: ["#ef476f", "#ffd34e", "#4dabf7", "#8fce6f"][[190, 890, 220, 870].indexOf(x)], hachureGap: 4 }); return o; });
+
+      // ---------- pita logo ----------
+      const logo = el("g", {}, ATAS);
+      el("rect", { x: 112, y: 240, width: 560, height: 128, rx: 18, fill: "#ffffff" }, logo);
+      el("g", { filter: "url(#kr-krayon)" }, logo).appendChild(k(el("g"), "rect", [112, 240, 560, 128], { strokeWidth: 4 }));
+      el("image", { href: "assets/img/logo-1.png", x: 134, y: 248, width: 98, height: 112 }, logo);
+      el("image", { href: "assets/img/logo-2.png", x: 244, y: 248, width: 112, height: 112 }, logo);
+      el("text", { x: 374, y: 296, "font-size": 36, fill: "#2a7d6f", class: "ph" }, logo).textContent = KX.instansi1;
+      el("text", { x: 374, y: 342, "font-size": 42, fill: GARIS, class: "ph" }, logo).textContent = KX.instansi2;
+
+      // ---------- caption ----------
+      const capG = el("g", {}, ATAS), TEKAN = new Set(DATA.TEKAN);
+      const capEl = DATA.CAP.map((c) => {
+        const g = el("g", {}, capG), n = c.baris.length;
+        const r = el("rect", { x: 0, y: 1342, width: 10, height: 28 + n * 62, rx: 22, fill: "#ffffff", stroke: "#d8cfe0", "stroke-width": 4 }, g);
+        const lines = c.baris.map((b, j) => { const tx = el("text", { x: 540, y: 1342 + 66 + j * 62, "font-size": 54, fill: GARIS, "text-anchor": "middle", class: "ph" }, g);
+          b.split(" ").forEach((wd, q) => { const ts = el("tspan", {}, tx); ts.textContent = (q ? " " : "") + wd;
+            if (TEKAN.has(wd.toLowerCase().replace(/[^a-z0-9]/g, ""))) ts.setAttribute("fill", MERAH); }); return tx; });
+        return { g, r, lines, a: c.a, b: c.b };
+      });
+
+      function renderAt(t) {
+        pasList.forEach(([e, w]) => pas(e, w));
+        const v = Math.floor(t * 8) % 3;
+        semua.forEach((versi) => versi.forEach((n, i) => (n.style.display = i === v ? "" : "none")));
+        URUT.forEach((k2, i) => { const a = S[k2], b = i + 1 < URUT.length ? S[URUT[i + 1]] : DUR + 10;
+          const on = t >= a && t < b + 0.45; HAL[k2].style.display = on ? "" : "none"; if (!on) return;
+          const pin = i === 0 ? 1 : inOut(seg(t, a, a + 0.42)), pout = inOut(seg(t, b, b + 0.42));
+          HAL[k2].setAttribute("transform", `translate(${(1080 * (1 - pin) - 1080 * pout).toFixed(1)} 0) rotate(${(2 * (1 - pin) - 2 * pout).toFixed(2)} 540 960)`); });
+        // P1
+        if (t < S.P2 + 0.5) {
+          matahari.setAttribute("transform", `rotate(${(t * 8).toFixed(1)} 150 700)`);
+          warnai(rumah1, t, 0.2); warnai(ibu1, t, 0.55, 0.8);
+          pop(kal, t, T.p1kal, 0.45, ` rotate(${(-5 + 2 * Math.sin(t * 2)).toFixed(1)})`);
+          hati1.forEach((o, i) => pop(o, t, T.p1hati + i * 0.15, 0.4, ` translate(0 ${(-8 * Math.sin(t * 3 + i)).toFixed(1)})`));
+        }
+        // P2
+        if (t >= S.P2 && t < S.P3 + 0.5) {
+          pop(judul2, t, T.p2wajib, 0.4); warnai(pkm2, t, T.p2pkm, 0.7);
+          pop(bidan2, t, T.p2bidan); pop(lbB, t, T.p2bidan + 0.2); pop(dokter2, t, T.p2dokter); pop(lbD, t, T.p2dokter + 0.2);
+          bT.lka.setAttribute("transform", `translate(30 -160) rotate(${(-120 + 14 * Math.sin(t * 8)).toFixed(1)})`);
+        }
+        // P3
+        if (t >= S.P3 && t < S.P4 + 0.5) {
+          kartu3.forEach((o, i) => pop(o, t, T.p3[i], 0.4, ` rotate(${(i % 2 ? 1.2 : -1.2)})`));
+        }
+        // P4
+        if (t >= S.P4 && t < S.P5 + 0.5) {
+          pop(lb4, t, T.p4label, 0.4);
+          const jp = outC(seg(t, T.p4jalan, T.p4jalan + 1.4)); jalan.style.display = jp > 0 ? "" : "none";
+          jalan.setAttribute("stroke-dasharray", `${PJ} ${PJ}`); jalan.setAttribute("stroke-dashoffset", (PJ * (1 - jp)).toFixed(1)); garisJalan.setAttribute("opacity", jp >= 1 ? 1 : 0);
+          warnai(pkm4, t, T.p4pkm - 0.2, 0.6);
+          const jalanKaki = seg(t, T.p4jalan + 0.6, S.P5 - 0.2), langkah = Math.abs(Math.sin(t * 7)) * 8 * (jalanKaki > 0 && jalanKaki < 1 ? 1 : 0);
+          const xi = 380 + 300 * inOut(jalanKaki);
+          ibu4.g.setAttribute("transform", `translate(${xi.toFixed(1)} ${(1225 - langkah).toFixed(1)}) scale(0.95)`);
+          ayah4.g.setAttribute("transform", `translate(${(xi - 110).toFixed(1)} ${(1232 - Math.abs(Math.sin(t * 7 + 1)) * 8 * (jalanKaki > 0 && jalanKaki < 1 ? 1 : 0)).toFixed(1)}) scale(1.0)`);
+          pop(bidan4, t, T.p4pkm + 0.4); b4.lka.setAttribute("transform", `translate(30 -160) rotate(${(-130 + 16 * Math.sin(t * 8)).toFixed(1)})`);
+          const pa = seg(t, T.p4pkm + 0.6, T.p4pkm + 1.1); panah4.style.display = pa > 0 ? "" : "none";
+          panah4.setAttribute("stroke-dasharray", `${PP4} ${PP4}`); panah4.setAttribute("stroke-dashoffset", (PP4 * (1 - outC(pa))).toFixed(1)); ujung4.style.display = pa >= 1 ? "" : "none";
+          pop(keSini, t, T.p4pkm + 1.0, 0.35, " rotate(-4)");
+        }
+        // P5
+        if (t >= S.P5 && t < S.P6 + 0.5) {
+          pop(buku, t, S.P5 + 0.2, 0.45, " rotate(-1.5)");
+          item5.forEach((it, i) => { const p = seg(t, T.p5[i] - 0.1, T.p5[i] + 0.2); it.g.setAttribute("opacity", (0.35 + 0.65 * p).toFixed(2));
+            const c = seg(t, T.p5[i] + 0.2, T.p5[i] + 0.5); it.c.style.display = c > 0 ? "" : "none"; it.c.setAttribute("transform", `translate(-348 ${-200 + i * 170 - 8}) scale(${outBack(c).toFixed(3)}) translate(348 ${200 - i * 170 + 8})`); });
+        }
+        // P6
+        if (t >= S.P6 && t < S.P7 + 0.5) {
+          judul6.setAttribute("transform", `translate(${(250 + 4 * Math.sin(t * 9)).toFixed(1)} 470)`);
+          bhy.forEach((o, i) => pop(o, t, T.p6[i], 0.4));
+          pop(segera, t, T.p6segera, 0.35, ` scale(${(1 + 0.04 * Math.sin(t * 10)).toFixed(3)})`);
+        }
+        // P7
+        if (t >= S.P7 && t < S.Z + 0.5) {
+          matahari7.setAttribute("transform", `rotate(${(t * 8).toFixed(1)} 920 700)`);
+          warnai(kutip, t, T.p7kutip - 0.1, 1.6); warnai(kel, t, T.p7, 0.7);
+          hati7.forEach((o, i) => pop(o, t, T.p7 + 0.8 + i * 0.25, 0.4, ` translate(0 ${(-10 * Math.sin(t * 3 + i)).toFixed(1)})`));
+        }
+        // Z
+        const zOn = t >= S.Z; [kartuLogo.g, foto].forEach((g) => (g.style.display = zOn ? "" : "none"));
+        if (zOn) {
+          pop(kartuLogo, t, T.kartuLogo); pop(bingkaiLogo, t, T.kartuLogo); pop(slogan, t, T.sehat, 0.4, " rotate(-2)");
+          const fp = seg(t, T.foto, T.foto + 0.45); foto.style.display = fp > 0 ? "" : "none"; bingkaiFoto.style.display = fp > 0 ? "" : "none";
+          const ft = `translate(540 930) scale(${outBack(fp).toFixed(3)}) rotate(${(-5 * (1 - fp)).toFixed(1)}) translate(-540 -930)`; foto.setAttribute("transform", ft); bingkaiFoto.setAttribute("transform", ft);
+          [[nama, T.nama], [jabatan, T.jabatan]].forEach(([g, a]) => { const p = seg(t, a, a + 0.4); g.style.display = p > 0 ? "" : "none";
+            g.setAttribute("opacity", p.toFixed(2)); g.setAttribute("transform", `translate(0 ${(30 * (1 - outC(p))).toFixed(1)})`); });
+          hatiZ.forEach((o, i) => pop(o, t, T.bintang + i * 0.12, 0.4, ` translate(0 ${(-8 * Math.sin(t * 3 + i)).toFixed(1)})`));
+        }
+        const zp = inOut(seg(t, S.Z, S.Z + 0.42));
+        logo.style.display = zp < 1 ? "" : "none"; logo.setAttribute("transform", `translate(0 ${(-260 * zp).toFixed(1)})`);
+        capEl.forEach((c) => { const on = t >= c.a && t < c.b && t < T_END; c.g.style.display = on ? "" : "none"; if (!on) return;
+          const w = Math.min(1000, Math.max(...c.lines.map((l) => { pas(l, 920); return l.getComputedTextLength(); })) + 72);
+          c.r.setAttribute("x", (540 - w / 2).toFixed(1)); c.r.setAttribute("width", w.toFixed(1)); });
+      }
+      window.addEventListener("hf-seek", (ev) => renderAt(ev.detail.time));
+      renderAt(0);
+      window.__timelines["krayon"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

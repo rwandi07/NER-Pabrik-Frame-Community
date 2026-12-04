@@ -3,11 +3,14 @@
 Skill ini membuat Claude bekerja seperti "pabrik video" NER Pabrik Frame. Claude akan mengikuti aturan,
 alur, dan gaya yang sudah teruji di video-video kita, mulai dari diskusi cerita sampai file MP4 vertikal untuk TikTok.
 
-**Isi skill (versi 1.1):**
+**Isi skill (versi 1.2):**
 - Aturan brand: area aman TikTok, frame 0 berisi judul, caption, batas 90 detik, alur persetujuan.
-- 2 gaya siap pakai:
+- **8 gaya siap pakai** (pratinjau: `templates/<gaya>/contoh.jpg`):
   - **Siluet & bayangan pelita**, untuk horor dan cerita rakyat. Contohnya *Petak Umpet*.
   - **Ukiran kuno**, untuk sejarah dan kisah tokoh. Contohnya kisah *Fouquet*.
+  - **6 gaya promosi/klien**: kertas sobek, papan tulis, kartun datar, tipografi kinetik, komik, krayon. Semuanya
+    lengkap dengan **pita logo klien** dan **penutup** (logo, slogan, foto, nama dan jabatan pimpinan). Gaya-gaya ini
+    sudah teruji di seri video UPT Puskesmas, jadi tidak perlu uji coba gaya lagi.
 - Pembuat suara latar dengan kode: jangkrik, hujan, senandung anak, derit, detak jantung, dentuman, hening, dan lain-lain.
 - Alat render per potongan 10 detik yang bisa dilanjutkan, plus pemeriksa hasil (QA).
 - **Tiga pilihan tempat render**: semua di Claude, di laptop/PC (klik `RENDER.bat`), atau di GitHub (unggah zip).
@@ -35,6 +38,9 @@ atau
 > /ner-pabrik-frame buat video sejarah gaya ukiran tentang …
 
 Claude akan bertanya seperlunya (penonton, durasi, episode) dan mengusulkan ide. **Diskusikan sampai cocok.**
+
+Untuk **video promosi**, siapkan juga: logo (PNG), foto pimpinan (opsional), nama + gelar + jabatan yang persis,
+slogan, dan kontak resmi. Claude tidak akan mengarang nomor atau alamat.
 
 ### 2. Setujui naskah
 Claude menulis naskah per adegan. Periksa kata-katanya, karena setelah suara dibuat, mengubah naskah berarti mengulang suara.
@@ -101,7 +107,7 @@ Repo pribadi memakai kuota menit GitHub Actions gratis setiap bulan, sedangkan r
 - **Horor**: minta jeda hening sebelum kalimat seram. Jangan minta hantu yang terlihat jelas, karena bayangan lebih menakutkan.
 - **Lagu atau syair**: suara AI tidak bisa bernyanyi dengan baik. Syair tampilkan sebagai tulisan dengan senandung tanpa kata, atau rekam sendiri lewat HP.
 - **Sejarah**: minta Claude mencantumkan sumber, lalu tambahkan peringatan "beberapa adegan didramatisir".
-- **Gaya lain** (kartun, komik, krayon): minta "buat sampel 5 detik dulu". Claude akan membuat jenis adegan baru dari pola yang ada.
+- **Memilih gaya**: minta Claude menunjukkan pratinjau gaya, karena setiap gaya punya gambar contoh. Gaya baru di luar 8 gaya itu perlu sampel 5 detik dulu.
 
 ## F. Kalau ada masalah
 | Masalah | Solusi |
@@ -116,7 +122,7 @@ Repo pribadi memakai kuota menit GitHub Actions gratis setiap bulan, sedangkan r
 | Video terlalu besar untuk WhatsApp | Minta "buatkan versi -wa". |
 
 ## G. Batasan
-- Baru 2 gaya siap pakai. Gaya lain dibuat ulang dari pola yang ada, jadi perlu satu sampel dulu.
+- Setiap gaya adalah "film contoh": isi adegan tetap disesuaikan Claude untuk cerita baru, tapi tampilan, penutup, dan musiknya sudah jadi.
 - Claude tidak membuat suara narasi sendiri. Suara dibuat di Google AI Studio, gratis.
 - Di paket gratis, video panjang bisa butuh beberapa kali "lanjut", tergantung batas pemakaian.
 
@@ -134,5 +140,8 @@ scripts/paket.py          membuat paket render (zip) untuk laptop/GitHub
 render-lokal/             PASANG.bat, RENDER.bat, render.sh, BACA-DULU.txt (ikut masuk paket render)
 templates/siluet/         mesin gaya siluet + contoh data Petak Umpet
 templates/ukiran/         mesin gaya ukiran + contoh data Fouquet + perkamen
-templates/fonts/          huruf IM Fell English (lisensi OFL)
+templates/kertas|papan|kartun|tipo|komik|krayon/   6 gaya promosi (mesin, contoh data, musik, pratinjau)
+templates/klien-img/      logo & foto contoh (diganti file asli klien)
+scripts/data_klien.py     data dasar gaya promosi dari waktu narasi
+templates/fonts/          huruf IM Fell, Fredoka, Kalam, Bangers, Comic Neue, Patrick Hand (semua OFL)
 ```

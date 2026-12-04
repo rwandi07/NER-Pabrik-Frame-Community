@@ -3,16 +3,19 @@ name: ner-pabrik-frame
 description: >-
   NER PABRIK FRAME: studio video motion graphic vertikal 9:16 (TikTok/Reels/Shorts) berbahasa Indonesia, dibuat
   seluruhnya dengan kode (HTML/SVG digambar per frame, suara & musik disintesis), dari diskusi cerita sampai MP4.
-  Gaya siap pakai: SILUET & BAYANGAN PELITA (horor/misteri, cerita rakyat) dan UKIRAN KUNO (sejarah, kisah tokoh).
+  8 gaya siap pakai: SILUET & BAYANGAN PELITA (horor, cerita rakyat), UKIRAN KUNO (sejarah, kisah tokoh), dan 6 gaya
+  PROMOSI/KLIEN dengan pita logo + penutup pimpinan: kertas sobek, papan tulis, kartun datar, tipografi kinetik, komik, krayon.
   Suara narator dibuat pengguna di Google AI Studio lalu dilampirkan. Gunakan skill ini setiap kali pengguna ingin
   membuat video cerita/edukasi/horor/sejarah untuk media sosial, menyebut "NER", "Pabrik Frame", "video TikTok",
-  "motion graphic", "gaya siluet", "gaya ukiran", atau melampirkan suara narasi untuk dijadikan video, meskipun
+  "motion graphic", "video promosi", "penyuluhan", "iklan layanan", "gaya kartun/komik/krayon/papan tulis", atau melampirkan suara narasi untuk dijadikan video, meskipun
   tidak menyebut nama skill ini. Seluruh komunikasi dengan pengguna memakai Bahasa Indonesia sederhana.
 ---
 
 # NER Pabrik Frame — video vertikal dari kode
 
-Bukti jadi: **Petak Umpet** (horor 2 episode, gaya siluet, ±90 dtk) dan **kisah Fouquet** (gaya ukiran, 61 dtk).
+Bukti jadi: **Petak Umpet** (horor 2 episode, gaya siluet, ±90 dtk), **kisah Fouquet** (gaya ukiran, 61 dtk), dan
+**6 video promosi kesehatan UPT Puskesmas** (gaya kertas, papan, kartun, tipo, komik, krayon; 54–60 dtk, dengan logo klien).
+Pratinjau tiap gaya: `templates/<gaya>/contoh.jpg` — tunjukkan ke pengguna saat memilih gaya.
 Template = film contoh lengkap di `templates/<gaya>/`. Film baru = salin, lalu ganti data adegan, caption, dan
 (bila perlu) tambah jenis adegan baru di `film.html`.
 
@@ -40,7 +43,15 @@ Langkah 1–5 selalu di Claude (ringan). Hanya langkah 6 (render, paling berat) 
 Simpan semua di satu folder proyek, mis. `/mnt/user-data/outputs/<nama-video>/` atau folder kerja. `$S` = folder skill ini.
 
 ### 1. Diskusi cerita
-Tanyakan hanya yang perlu: tujuan/akun, penonton, gaya (siluet / ukiran / gaya baru), durasi, jumlah episode.
+Tanyakan hanya yang perlu: tujuan/akun, penonton, gaya (lihat tabel di bawah), durasi, jumlah episode.
+Untuk promosi/klien: juga logo, foto pimpinan, nama-gelar-jabatan, slogan, kontak resmi (jangan dikarang).
+
+| Kebutuhan | Gaya | Referensi |
+|---|---|---|
+| Horor, misteri, cerita rakyat | `siluet` | gaya-siluet.md |
+| Sejarah, kisah tokoh, pelajaran hidup | `ukiran` | gaya-ukiran.md |
+| Promosi/penyuluhan/sosialisasi (dengan logo & penutup pimpinan) | `kertas`, `papan`, `kartun`, `tipo`, `komik`, `krayon` | gaya-klien.md |
+Kirim `templates/<gaya>/contoh.jpg` agar pengguna bisa memilih tanpa membuat sampel baru.
 Usulkan 2–3 ide bila pengguna belum punya. Untuk sejarah: riset fakta + sumber.
 
 ### 2. Naskah
@@ -62,6 +73,9 @@ Jeda hening sebelum kalimat penting = alat utama ketegangan (lihat `references/j
 
 ### 5. Storyboard + suara lain
 1. Buat `data.json` (format di `references/gaya-<nama>.md`), berisi daftar adegan + waktu, caption dari timing.json, judul.
+   Gaya klien: mulai dari `python $S/scripts/data_klien.py kerja/timing.json naskah.txt kerja/data-dasar.json`, lalu
+   isi T/S mengikuti `templates/<gaya>/rakit-contoh.py`; musik: `python $S/templates/<gaya>/musik.py kerja/data.json kerja/musik.wav`
+   dan susun dengan `--audio kerja/narasi-siap.wav --musik kerja/musik.wav --logo1 … --logo2 … --foto …` (lihat gaya-klien.md).
 2. Buat `rencana.json` untuk suara (format di `references/audio.md`) lalu
    `python $S/scripts/audio.py kerja/rencana.json kerja/campuran.wav`.
 3. Susun proyek: `python $S/scripts/susun.py --gaya siluet --data kerja/data.json --audio kerja/campuran.wav --out proyek/`
@@ -112,6 +126,7 @@ Bila browser sama sekali tidak bisa dijalankan di sini: audio tetap dibuat, stor
 - `references/ai-studio.md` — teks siap tempel untuk Google AI Studio + pilihan suara + lafal sulit.
 - `references/gaya-siluet.md` — mesin siluet: data adegan, jenis adegan, pustaka pose, cara menambah adegan.
 - `references/gaya-ukiran.md` — mesin ukiran kuno: struktur halaman P1…P8 dan cara mengadaptasi.
+- `references/gaya-klien.md` — 6 gaya promosi/klien: pita logo, penutup pimpinan, data T/S, musik ceria.
 - `references/audio.md` — format rencana.json, daftar efek, tingkat suara.
 - `references/cek-tampilan.md` — daftar cek storyboard/still sebelum render.
 - `references/jebakan.md` — kesalahan yang pernah terjadi dan solusinya (baca sebelum mulai).

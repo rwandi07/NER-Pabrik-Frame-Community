@@ -1,0 +1,314 @@
+{
+ "W": [
+  [
+   0.0,
+   5.86
+  ],
+  [
+   6.06,
+   14.49
+  ],
+  [
+   14.87,
+   20.01
+  ],
+  [
+   20.41,
+   27.89
+  ],
+  [
+   28.24,
+   34.86
+  ],
+  [
+   35.26,
+   39.56
+  ],
+  [
+   39.96,
+   46.82
+  ],
+  [
+   47.22,
+   50.62
+  ]
+ ],
+ "CAP": [
+  {
+   "a": 0.0,
+   "b": 1.932,
+   "baris": [
+    "Katanya cuma bercanda."
+   ]
+  },
+  {
+   "a": 1.932,
+   "b": 4.625,
+   "baris": [
+    "Tapi kalau ada yang terluka,"
+   ]
+  },
+  {
+   "a": 4.625,
+   "b": 5.086,
+   "baris": [
+    "itu bukan bercanda lagi."
+   ]
+  },
+  {
+   "a": 5.086,
+   "b": 5.98,
+   "baris": [
+    "Itu perundungan."
+   ]
+  },
+  {
+   "a": 5.98,
+   "b": 9.058,
+   "baris": [
+    "Perundungan bisa berupa",
+    "pukulan dan dorongan,"
+   ]
+  },
+  {
+   "a": 9.058,
+   "b": 10.595,
+   "baris": [
+    "ejekan dan julukan,"
+   ]
+  },
+  {
+   "a": 10.595,
+   "b": 12.345,
+   "baris": [
+    "dikucilkan dari pertemanan,"
+   ]
+  },
+  {
+   "a": 12.345,
+   "b": 14.79,
+   "baris": [
+    "sampai hinaan",
+    "di media sosial."
+   ]
+  },
+  {
+   "a": 14.79,
+   "b": 17.122,
+   "baris": [
+    "Lukanya tidak",
+    "selalu terlihat."
+   ]
+  },
+  {
+   "a": 17.122,
+   "b": 19.027,
+   "baris": [
+    "Korban bisa jadi",
+    "takut bicara"
+   ]
+  },
+  {
+   "a": 19.027,
+   "b": 20.33,
+   "baris": [
+    "dan sering menyendiri."
+   ]
+  },
+  {
+   "a": 20.33,
+   "b": 21.978,
+   "baris": [
+    "Kalau kamu dirundung,"
+   ]
+  },
+  {
+   "a": 21.978,
+   "b": 23.296,
+   "baris": [
+    "itu bukan salahmu."
+   ]
+  },
+  {
+   "a": 23.296,
+   "b": 25.71,
+   "baris": [
+    "Ceritakan pada orang",
+    "yang kamu percaya:"
+   ]
+  },
+  {
+   "a": 25.71,
+   "b": 28.16,
+   "baris": [
+    "keluarga, guru, atau teman."
+   ]
+  },
+  {
+   "a": 28.16,
+   "b": 29.705,
+   "baris": [
+    "Kalau kamu melihatnya,"
+   ]
+  },
+  {
+   "a": 29.705,
+   "b": 31.103,
+   "baris": [
+    "jangan ikut tertawa,"
+   ]
+  },
+  {
+   "a": 31.103,
+   "b": 32.866,
+   "baris": [
+    "jangan ikut menyebarkan."
+   ]
+  },
+  {
+   "a": 32.866,
+   "b": 35.18,
+   "baris": [
+    "Temani korbannya,",
+    "lalu laporkan."
+   ]
+  },
+  {
+   "a": 35.18,
+   "b": 36.831,
+   "baris": [
+    "Orang tua dan guru:"
+   ]
+  },
+  {
+   "a": 36.831,
+   "b": 39.88,
+   "baris": [
+    "dengarkan ceritanya,",
+    "jangan disepelekan."
+   ]
+  },
+  {
+   "a": 39.88,
+   "b": 42.605,
+   "baris": [
+    "Kamu juga bisa",
+    "melapor ke hotline"
+   ]
+  },
+  {
+   "a": 42.605,
+   "b": 45.45,
+   "baris": [
+    "pengaduan UPTD PPA",
+    "Kabupaten Kapuas."
+   ]
+  },
+  {
+   "a": 45.45,
+   "b": 47.14,
+   "baris": [
+    "Nomornya ada di layar."
+   ]
+  },
+  {
+   "a": 47.14,
+   "b": 49.753,
+   "baris": [
+    "Berani bersuara,",
+    "berani peduli."
+   ]
+  },
+  {
+   "a": 49.753,
+   "b": 51.02,
+   "baris": [
+    "Stop perundungan!"
+   ]
+  }
+ ],
+ "T": {
+  "p1b": 0.55,
+  "p1balon": 1.2,
+  "p1c": 1.249,
+  "p1cap": 4.702,
+  "p2judul": 5.96,
+  "p2": [
+   7.392,
+   8.887,
+   10.247,
+   12.626
+  ],
+  "p3kotak": 14.87,
+  "p3hati": 15.265,
+  "p3kotak2": 16.59,
+  "p4atas": 20.310000000000002,
+  "p4bukan": 22.011,
+  "p4": [
+   25.77,
+   26.463,
+   27.224
+  ],
+  "p5": [
+   29.448,
+   30.824,
+   32.463
+  ],
+  "p5lapor": 34.07,
+  "p6": 35.16,
+  "p6dengar": 36.493,
+  "p6sepele": 37.998,
+  "p7sapa": 41.53,
+  "p7telp": 42.79,
+  "p7wa": 44.83,
+  "p7layar": 45.08,
+  "p8": 47.07,
+  "p8pita": 47.32,
+  "p8stop": 49.29,
+  "kartuLogo": 51.47,
+  "sehat": 51.87,
+  "foto": 52.47,
+  "nama": 53.17,
+  "jabatan": 53.67,
+  "bintang": 54.269999999999996
+ },
+ "S": {
+  "P1": 0.0,
+  "P2": 5.61,
+  "P3": 14.47,
+  "P4": 20.01,
+  "P5": 27.84,
+  "P6": 34.86,
+  "P7": 39.56,
+  "P8": 46.82,
+  "Z": 50.97
+ },
+ "T_END": 50.97,
+ "DUR": 60.47,
+ "TEKAN": [
+  "berani",
+  "bercanda",
+  "dengarkan",
+  "guru",
+  "hotline",
+  "keluarga",
+  "laporkan",
+  "menyebarkan",
+  "menyendiri",
+  "perundungan",
+  "salahmu",
+  "stop",
+  "teman",
+  "temani",
+  "terlihat",
+  "terluka",
+  "tertawa"
+ ],
+ "KLIEN": {
+  "instansi1": "UPT Puskesmas",
+  "instansi2": "Contoh",
+  "slogan": "Sehat Bersama",
+  "nama": "Nama Pimpinan, S.K.M.",
+  "jabatan": "Kepala UPT Puskesmas Contoh"
+ }
+}

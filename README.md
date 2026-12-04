@@ -8,7 +8,9 @@ dari kode, ditambah **mesin render gratis di GitHub**.
   (aktifkan dulu *Code execution / Create and edit files* di Settings).
 - Isi lengkap dan tutorial: [`skill/ner-pabrik-frame/README.md`](skill/ner-pabrik-frame/README.md)
 
-Gaya siap pakai: **siluet & bayangan pelita** (horor, cerita rakyat) dan **ukiran kuno** (sejarah, kisah tokoh).
+8 gaya siap pakai: **siluet & bayangan pelita** (horor, cerita rakyat), **ukiran kuno** (sejarah, kisah tokoh), dan
+**6 gaya promosi/klien** dengan pita logo + penutup pimpinan: kertas sobek, papan tulis, kartun datar, tipografi kinetik,
+komik, krayon. Pratinjau: `skill/ner-pabrik-frame/templates/<gaya>/contoh.jpg`.
 Suara narasi dibuat sendiri di Google AI Studio; musik dan efek dibuat dengan kode (bebas hak cipta).
 
 ## Tiga cara render

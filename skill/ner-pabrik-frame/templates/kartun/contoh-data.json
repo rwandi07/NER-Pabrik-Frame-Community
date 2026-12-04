@@ -1,0 +1,267 @@
+{
+ "W": [
+  [
+   0.0,
+   4.53
+  ],
+  [
+   4.93,
+   6.76
+  ],
+  [
+   8.16,
+   13.96
+  ],
+  [
+   15.36,
+   19.33
+  ],
+  [
+   20.73,
+   31.1
+  ],
+  [
+   32.5,
+   37.02
+  ],
+  [
+   37.42,
+   42.25
+  ],
+  [
+   43.65,
+   47.75
+  ]
+ ],
+ "CAP": [
+  {
+   "a": 0.0,
+   "b": 2.286,
+   "baris": [
+    "Saat hujan lebat dan banjir,"
+   ]
+  },
+  {
+   "a": 2.286,
+   "b": 4.85,
+   "baris": [
+    "air kotor bisa",
+    "mencemari air bersih."
+   ]
+  },
+  {
+   "a": 4.85,
+   "b": 7.21,
+   "baris": [
+    "Risiko diare pun meningkat."
+   ]
+  },
+  {
+   "a": 8.08,
+   "b": 10.2,
+   "baris": [
+    "Kuman diare masuk lewat air"
+   ]
+  },
+  {
+   "a": 10.2,
+   "b": 11.396,
+   "baris": [
+    "minum yang tidak dimasak,"
+   ]
+  },
+  {
+   "a": 11.396,
+   "b": 12.841,
+   "baris": [
+    "makanan yang terbuka,"
+   ]
+  },
+  {
+   "a": 12.841,
+   "b": 14.41,
+   "baris": [
+    "dan tangan yang kotor."
+   ]
+  },
+  {
+   "a": 15.28,
+   "b": 17.949,
+   "baris": [
+    "Minumlah air yang sudah",
+    "dimasak sampai mendidih,"
+   ]
+  },
+  {
+   "a": 17.949,
+   "b": 19.78,
+   "baris": [
+    "dan selalu tutup makanan."
+   ]
+  },
+  {
+   "a": 20.65,
+   "b": 23.256,
+   "baris": [
+    "Cuci tangan pakai sabun",
+    "dengan air mengalir:"
+   ]
+  },
+  {
+   "a": 23.256,
+   "b": 26.414,
+   "baris": [
+    "sebelum makan, sebelum",
+    "menyiapkan makanan,"
+   ]
+  },
+  {
+   "a": 26.414,
+   "b": 29.482,
+   "baris": [
+    "sebelum menyusui,",
+    "sesudah buang air besar,"
+   ]
+  },
+  {
+   "a": 29.482,
+   "b": 31.55,
+   "baris": [
+    "dan sesudah menceboki bayi."
+   ]
+  },
+  {
+   "a": 32.42,
+   "b": 35.804,
+   "baris": [
+    "Jika diare, minum oralit",
+    "untuk mengganti cairan,"
+   ]
+  },
+  {
+   "a": 35.804,
+   "b": 37.34,
+   "baris": [
+    "dan beri zinc pada anak."
+   ]
+  },
+  {
+   "a": 37.34,
+   "b": 39.54,
+   "baris": [
+    "Segera ke Puskesmas",
+    "bila lemas,"
+   ]
+  },
+  {
+   "a": 39.54,
+   "b": 42.7,
+   "baris": [
+    "mata cekung, atau diare",
+    "tidak kunjung berhenti."
+   ]
+  },
+  {
+   "a": 43.57,
+   "b": 46.013,
+   "baris": [
+    "Air bersih dan cuci",
+    "tangan pakai sabun"
+   ]
+  },
+  {
+   "a": 46.013,
+   "b": 48.15,
+   "baris": [
+    "melindungi keluarga",
+    "dari diare."
+   ]
+  }
+ ],
+ "T": {
+  "banjir": [
+   0.3,
+   3.2
+  ],
+  "kotor": 2.866,
+  "judulKeluar": 4.779999999999999,
+  "kuman": 4.7299999999999995,
+  "awas": 5.38,
+  "reda": 6.16,
+  "item": [
+   9.33,
+   11.106,
+   12.645
+  ],
+  "sakit": 13.760000000000002,
+  "mendidih": 17.252,
+  "tutup": 18.279,
+  "baris": [
+   23.533,
+   24.518,
+   26.356,
+   27.537,
+   29.44
+  ],
+  "oralit": 33.315,
+  "zinc": 35.791,
+  "pkm": 37.52,
+  "bahaya": [
+   38.748,
+   39.176,
+   40.277
+  ],
+  "keluarga": 43.35,
+  "perisai": 45.684,
+  "usir": 46.756,
+  "kartuLogo": 48.6,
+  "sehat": 49.0,
+  "foto": 49.6,
+  "nama": 50.300000000000004,
+  "jabatan": 50.800000000000004,
+  "bintang": 51.4,
+  "kumanB": [
+   9.93,
+   11.706,
+   13.245
+  ]
+ },
+ "S": {
+  "A": 0.0,
+  "B": 7.41,
+  "C": 14.61,
+  "D": 19.98,
+  "E": 31.75,
+  "E2": 37.12,
+  "F": 42.9,
+  "Z": 48.1
+ },
+ "T_END": 48.1,
+ "DUR": 57.6,
+ "TEKAN": [
+  "banjir",
+  "bersih",
+  "cairan",
+  "cekung",
+  "diare",
+  "dimasak",
+  "keluarga",
+  "kotor",
+  "kuman",
+  "lemas",
+  "mendidih",
+  "mengalir",
+  "oralit",
+  "puskesmas",
+  "sabun",
+  "tutup",
+  "zinc"
+ ],
+ "KLIEN": {
+  "instansi1": "UPT Puskesmas",
+  "instansi2": "Contoh",
+  "slogan": "Sehat Bersama",
+  "nama": "Nama Pimpinan, S.K.M.",
+  "jabatan": "Kepala UPT Puskesmas Contoh"
+ }
+}
