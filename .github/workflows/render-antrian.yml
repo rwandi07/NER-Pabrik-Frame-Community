@@ -1,0 +1,66 @@
+name: Render antrian video
+
+# Unggah PAKET RENDER (zip dari skill NER Pabrik Frame) ke folder antrian/ -> video jadi di hasil/.
+on:
+  push:
+    paths:
+      - "antrian/*.zip"
+  workflow_dispatch:
+
+concurrency:
+  group: render-antrian
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pasang alat render
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg unzip
+          python -m pip install -q playwright imageio-ffmpeg numpy scipy pillow
+          python -m playwright install --with-deps chromium
+      - name: Render semua paket di antrian
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p hasil
+          ALAT="$PWD/alat/render.py"   # selalu pakai render.py milik repo, bukan dari zip
+          for z in antrian/*.zip; do
+            echo "::group::Render $z"
+            work=$(mktemp -d)
+            unzip -q "$z" -d "$work"
+            dir=$(dirname "$(find "$work" -name proyek.json -path '*/proyek/*' | head -1)")
+            base=$(dirname "$dir")
+            nama=$(tr -d '\r\n' < "$base/nama.txt" 2>/dev/null || basename "$z" .zip)
+            nama=$(printf '%s' "$nama" | tr -c 'A-Za-z0-9._-' '-')
+            python "$ALAT" "$dir" --semua --batas-waktu 0
+            python "$ALAT" "$dir" --gabung "$PWD/hasil/$nama.mp4" --wa
+            size=$(stat -c %s "hasil/$nama.mp4")
+            if [ "$size" -gt 95000000 ]; then
+              echo "::warning::$nama.mp4 lebih dari 95 MB, hanya versi -wa yang disimpan"
+              rm "hasil/$nama.mp4"
+            fi
+            git rm -q "$z"
+            echo "::notice::Selesai: hasil/$nama.mp4"
+            echo "::endgroup::"
+          done
+      - name: Simpan hasil ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A hasil antrian
+          git diff --cached --quiet && exit 0
+          git commit -m "Hasil render $(date -u +%Y-%m-%d)"
+          git pull --rebase -q
+          git push

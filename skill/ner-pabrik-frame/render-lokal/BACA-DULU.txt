@@ -1,0 +1,22 @@
+PAKET RENDER NER PABRIK FRAME
+=============================
+Paket ini berisi satu video yang sudah disusun Claude dan siap dirender.
+
+A. DI LAPTOP / PC WINDOWS
+   1. Ekstrak (Extract All) zip ini ke folder mana saja, mis. D:\NER\<nama-video>.
+   2. Klik dua kali PASANG.bat   (hanya sekali seumur laptop; butuh Python dan internet).
+   3. Klik dua kali RENDER.bat   -> tunggu 5-10 menit -> folder "hasil" terbuka:
+        <nama>.mp4     kualitas penuh (untuk TikTok/Reels)
+        <nama>-wa.mp4  versi ringan (untuk WhatsApp)
+   Kalau terputus, klik RENDER.bat lagi: potongan yang sudah jadi tidak diulang.
+
+B. DI GITHUB (tanpa laptop)
+   Unggah file zip ini (utuh, jangan diekstrak) ke folder "antrian" di repo
+   NER-Pabrik-Frame-Community (Add file -> Upload files -> Commit).
+   Tunggu ~5-15 menit, lalu buka folder "hasil" di repo dan unduh MP4-nya.
+   Ingat: repo itu PUBLIK - video yang dirender di sana bisa dilihat semua orang.
+
+C. MAC / LINUX
+   bash render.sh
+
+Isi: proyek/ (halaman video + aset + suara), render.py, PASANG.bat, RENDER.bat, render.sh, nama.txt

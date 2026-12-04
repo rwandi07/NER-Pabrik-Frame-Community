@@ -1,0 +1,226 @@
+{
+ "W": [
+  [
+   1.0,
+   6.8
+  ],
+  [
+   9.07,
+   12.99
+  ],
+  [
+   15.27,
+   19.37
+  ],
+  [
+   21.71,
+   24.23
+  ],
+  [
+   26.61,
+   30.42
+  ],
+  [
+   32.66,
+   37.47
+  ],
+  [
+   39.8,
+   44.66
+  ]
+ ],
+ "CAP": [
+  {
+   "a": 0.92,
+   "b": 3.038,
+   "baris": [
+    "Lima kebiasaan",
+    "sepele saat hujan"
+   ]
+  },
+  {
+   "a": 3.038,
+   "b": 4.943,
+   "baris": [
+    "ini sering dianggap biasa,"
+   ]
+  },
+  {
+   "a": 4.943,
+   "b": 7.25,
+   "baris": [
+    "padahal bisa",
+    "membuat kita sakit."
+   ]
+  },
+  {
+   "a": 8.99,
+   "b": 11.564,
+   "baris": [
+    "Menunda ganti baju basah,"
+   ]
+  },
+  {
+   "a": 11.564,
+   "b": 13.44,
+   "baris": [
+    "sehingga tubuh",
+    "kedinginan terlalu lama."
+   ]
+  },
+  {
+   "a": 15.19,
+   "b": 17.162,
+   "baris": [
+    "Langsung makan tanpa",
+    "cuci tangan pakai"
+   ]
+  },
+  {
+   "a": 17.162,
+   "b": 19.82,
+   "baris": [
+    "sabun setelah dari luar rumah."
+   ]
+  },
+  {
+   "a": 21.63,
+   "b": 24.68,
+   "baris": [
+    "Membiarkan genangan",
+    "kecil di sekitar rumah."
+   ]
+  },
+  {
+   "a": 26.53,
+   "b": 28.42,
+   "baris": [
+    "Kurang minum air",
+    "putih dan kurang"
+   ]
+  },
+  {
+   "a": 28.42,
+   "b": 30.87,
+   "baris": [
+    "tidur karena udara dingin."
+   ]
+  },
+  {
+   "a": 32.58,
+   "b": 35.37,
+   "baris": [
+    "Menunda periksa",
+    "saat gejala muncul,"
+   ]
+  },
+  {
+   "a": 35.37,
+   "b": 37.92,
+   "baris": [
+    "atau memaksakan diri",
+    "saat tubuh tidak fit."
+   ]
+  },
+  {
+   "a": 39.72,
+   "b": 42.255,
+   "baris": [
+    "Ubah kebiasaan",
+    "kecilnya hari ini,"
+   ]
+  },
+  {
+   "a": 42.255,
+   "b": 45.06,
+   "baris": [
+    "supaya tubuh tetap fit",
+    "sepanjang musim hujan."
+   ]
+  }
+ ],
+ "T": {
+  "jatuh": 1.2,
+  "kata": [
+   3.183,
+   3.624,
+   1.291
+  ],
+  "cap": 4.683,
+  "judulKeluar": 7.1,
+  "naik": [
+   null,
+   7.57,
+   13.77,
+   20.21,
+   25.11,
+   31.16
+  ],
+  "turun": [
+   null,
+   13.77,
+   20.21,
+   25.11,
+   31.16,
+   38.3
+  ],
+  "baris1": [
+   null,
+   8.82,
+   15.02,
+   21.46,
+   26.36,
+   32.41
+  ],
+  "baris2": [
+   null,
+   9.42,
+   15.62,
+   22.06,
+   26.96,
+   33.01
+  ],
+  "akhir": 38.3,
+  "cek": [
+   39.9,
+   40.06,
+   40.22,
+   40.38,
+   40.54
+  ],
+  "ubah": 39.7,
+  "fit": 42.491,
+  "Z": 45.01,
+  "kartuLogo": 45.51,
+  "sehat": 45.91,
+  "foto": 46.51,
+  "nama": 47.21,
+  "jabatan": 47.71,
+  "bintang": 48.309999999999995
+ },
+ "T_END": 45.01,
+ "DUR": 54.51,
+ "TEKAN": [
+  "baju",
+  "basah",
+  "cuci",
+  "fit",
+  "genangan",
+  "kedinginan",
+  "minum",
+  "periksa",
+  "sabun",
+  "sakit",
+  "sepele",
+  "tangan",
+  "tidur",
+  "ubah"
+ ],
+ "KLIEN": {
+  "instansi1": "UPT Puskesmas",
+  "instansi2": "Contoh",
+  "slogan": "Sehat Bersama",
+  "nama": "Nama Pimpinan, S.K.M.",
+  "jabatan": "Kepala UPT Puskesmas Contoh"
+ }
+}

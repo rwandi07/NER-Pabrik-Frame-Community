@@ -1,0 +1,256 @@
+{
+ "W": [
+  [
+   0.0,
+   1.29
+  ],
+  [
+   1.69,
+   7.84
+  ],
+  [
+   8.19,
+   17.02
+  ],
+  [
+   17.41,
+   18.7
+  ],
+  [
+   19.1,
+   21.41
+  ],
+  [
+   21.81,
+   23.44
+  ],
+  [
+   23.84,
+   26.55
+  ],
+  [
+   26.84,
+   33.98
+  ],
+  [
+   34.38,
+   37.3
+  ],
+  [
+   37.64,
+   39.38
+  ],
+  [
+   39.78,
+   42.13
+  ],
+  [
+   42.53,
+   44.46
+  ],
+  [
+   44.86,
+   47.45
+  ]
+ ],
+ "CAP": [
+  {
+   "a": 0.0,
+   "b": 1.61,
+   "baris": [
+    "Hujan baru reda."
+   ]
+  },
+  {
+   "a": 1.61,
+   "b": 4.72,
+   "baris": [
+    "Tapi genangan kecil",
+    "di sekitar rumah bisa"
+   ]
+  },
+  {
+   "a": 4.72,
+   "b": 8.11,
+   "baris": [
+    "jadi tempat berkembang",
+    "biak nyamuk penyebab DBD."
+   ]
+  },
+  {
+   "a": 8.11,
+   "b": 11.071,
+   "baris": [
+    "Nyamuk Aedes suka air",
+    "jernih yang tergenang:"
+   ]
+  },
+  {
+   "a": 11.071,
+   "b": 13.128,
+   "baris": [
+    "ban bekas, kaleng,"
+   ]
+  },
+  {
+   "a": 13.128,
+   "b": 15.546,
+   "baris": [
+    "pot bunga,",
+    "tatakan dispenser,"
+   ]
+  },
+  {
+   "a": 15.546,
+   "b": 17.33,
+   "baris": [
+    "sampai bak mandi."
+   ]
+  },
+  {
+   "a": 17.33,
+   "b": 19.02,
+   "baris": [
+    "Lakukan 3M Plus."
+   ]
+  },
+  {
+   "a": 19.02,
+   "b": 21.73,
+   "baris": [
+    "Kuras dan sikat tempat",
+    "penampungan air."
+   ]
+  },
+  {
+   "a": 21.73,
+   "b": 23.76,
+   "baris": [
+    "Tutup rapat wadah air."
+   ]
+  },
+  {
+   "a": 23.76,
+   "b": 26.76,
+   "baris": [
+    "Manfaatkan atau daur",
+    "ulang barang bekas."
+   ]
+  },
+  {
+   "a": 26.76,
+   "b": 28.938,
+   "baris": [
+    "Plusnya: taburkan",
+    "bubuk larvasida"
+   ]
+  },
+  {
+   "a": 28.938,
+   "b": 31.655,
+   "baris": [
+    "di tempat yang",
+    "sulit dikuras,"
+   ]
+  },
+  {
+   "a": 31.655,
+   "b": 34.3,
+   "baris": [
+    "dan pakai kelambu",
+    "atau obat anti nyamuk."
+   ]
+  },
+  {
+   "a": 34.3,
+   "b": 37.56,
+   "baris": [
+    "Ingat, fogging hanya",
+    "membunuh nyamuk dewasa."
+   ]
+  },
+  {
+   "a": 37.56,
+   "b": 39.7,
+   "baris": [
+    "Jentiknya tetap",
+    "hidup di air."
+   ]
+  },
+  {
+   "a": 39.7,
+   "b": 42.45,
+   "baris": [
+    "Karena itu, sarangnya",
+    "yang harus diberantas."
+   ]
+  },
+  {
+   "a": 42.45,
+   "b": 44.78,
+   "baris": [
+    "Periksa rumah minimal",
+    "seminggu sekali."
+   ]
+  },
+  {
+   "a": 44.78,
+   "b": 47.85,
+   "baris": [
+    "Cegah DBD, mulai dari",
+    "lingkungan sendiri."
+   ]
+  }
+ ],
+ "BENDA": [
+  11.051,
+  12.308,
+  13.108,
+  14.025,
+  16.261
+ ],
+ "PLUS": [
+  27.334,
+  32.296
+ ],
+ "DUR": 56.57,
+ "TEKAN": [
+  "3m",
+  "daur",
+  "dbd",
+  "fogging",
+  "jentik",
+  "kelambu",
+  "kuras",
+  "larvasida",
+  "plus",
+  "sekali",
+  "seminggu",
+  "tutup",
+  "ulang"
+ ],
+ "ADEGAN": {
+  "B": 7.9399999999999995,
+  "C": 17.21,
+  "D": 34.13,
+  "E": 42.28,
+  "END": 47.800000000000004,
+  "SOBEK": 48.400000000000006,
+  "LOGO": 52.400000000000006
+ },
+ "KARTU_C": [
+  19.0,
+  21.709999999999997,
+  23.74,
+  26.74
+ ],
+ "NYAMUK": 3.4,
+ "EMBER_TUMPAH": 40.38,
+ "KLIEN": {
+  "instansi1": "UPT Puskesmas",
+  "instansi2": "Contoh",
+  "slogan": "Sehat Bersama",
+  "nama": "Nama Pimpinan, S.K.M.",
+  "jabatan": "Kepala UPT Puskesmas Contoh"
+ }
+}

@@ -1,0 +1,423 @@
+<template>
+  <style>
+    @font-face { font-family: "Bangers"; font-weight: 400; src: url("assets/fonts/bangers-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Comic Neue"; font-weight: 700; src: url("assets/fonts/comic-neue-latin-700-normal.woff2") format("woff2"); }
+    #komik-root { position: absolute; inset: 0; background: #fdf6e3; overflow: hidden; }
+    #komik-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #komik-svg .bang { font-family: "Bangers", sans-serif; letter-spacing: 3px; }
+    #komik-svg .neue { font-family: "Comic Neue", sans-serif; font-weight: 700; }
+  </style>
+  <div id="komik-root" data-composition-id="komik" data-width="1080" data-height="1920" data-duration="__DUR__">
+    <svg id="komik-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+      <defs id="km-defs">
+        <pattern id="km-ht-krem" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="2.4" fill="#efe2bf" /></pattern>
+        <pattern id="km-ht-kuning" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ffd166" /><circle cx="10" cy="10" r="4" fill="#f4a73b" /></pattern>
+        <pattern id="km-ht-biru" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#cfe3f5" /><circle cx="10" cy="10" r="3.6" fill="#9cc3e6" /></pattern>
+        <pattern id="km-ht-merah" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ffd3d6" /><circle cx="10" cy="10" r="3.6" fill="#f7a1a8" /></pattern>
+        <pattern id="km-ht-ungu" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#e6dcff" /><circle cx="10" cy="10" r="3.6" fill="#c5b3f5" /></pattern>
+        <pattern id="km-ht-hijau" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#d7f2dd" /><circle cx="10" cy="10" r="3.6" fill="#a8dfb5" /></pattern>
+        <pattern id="km-ht-jingga" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ffe3c4" /><circle cx="10" cy="10" r="3.6" fill="#ffc38a" /></pattern>
+        <pattern id="km-ht-pipi" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" fill="#ef8f7a" /></pattern>
+        <clipPath id="km-klip-foto"><rect x="310" y="660" width="460" height="540" /></clipPath>
+      </defs>
+      <g id="km-akar"></g>
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const DATA = /*DATA*/null;
+      const KX = Object.assign({ instansi1: "Nama Instansi", instansi2: "Daerah", slogan: "Slogan Kampanye", nama: "Nama Pimpinan", jabatan: "Jabatan Pimpinan" }, DATA.KLIEN || {});
+      const { T, S, T_END, DUR } = DATA;
+      const NS = "http://www.w3.org/2000/svg";
+      const AKAR = document.getElementById("km-akar"), DEFS = document.getElementById("km-defs");
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+      const outC = (x) => 1 - Math.pow(1 - x, 3);
+      const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const outBack = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+      const HITAM = "#111111", G = 7;
+      const K = { merah: "#e63946", merah2: "#c1121f", kuning: "#ffd60a", krem: "#fdf6e3", kulit: "#f5c99b", kulit2: "#e7a977", putih: "#ffffff", hijau: "#2a9d58", biru: "#6c8ebf" };
+      const garis = (o = {}) => ({ stroke: HITAM, "stroke-width": G, "stroke-linejoin": "round", "stroke-linecap": "round", ...o });
+      const pasList = [];
+      const tulis = (parent, x, y, s, size, fill, cls = "bang", o = {}) => { const e = el("text", { x, y, "font-size": size, fill, "text-anchor": o.anchor || "middle", class: cls,
+        stroke: o.stroke || "none", "stroke-width": o.sw || 0, "paint-order": "stroke", "stroke-linejoin": "round" }, parent); e.textContent = s; if (o.maxW) pasList.push([e, o.maxW]); return e; };
+      const pas = (e, w) => { const l = e.getComputedTextLength(); if (l > w) e.setAttribute("font-size", (parseFloat(e.getAttribute("font-size")) * w / l).toFixed(1)); };
+      const P = (parent, cx, cy) => ({ g: el("g", { transform: "scale(0)" }, parent), cx, cy });
+      const pop = (o, t, a, d = 0.35, extra = "") => { const p = seg(t, a, a + d); o.g.style.display = p > 0 ? "" : "none";
+        o.g.setAttribute("transform", `translate(${o.cx} ${o.cy}) scale(${outBack(p).toFixed(3)})${extra}`); return p; };
+
+      // ---------- tokoh ----------
+      function orang(parent, o) {
+        const g = el("g", {}, parent), badan = el("g", {}, g);
+        const bj = o.baju || "#2a9d8f", cl = o.celana || "#264653", rb = o.rambut || "#2b2118", kl = o.kulit || K.kulit, turun = o.duduk ? 60 : 0;
+        if (o.duduk) el("rect", { x: -90, y: -110, width: 180, height: 40, rx: 10, fill: "#b07a4a", ...garis({ "stroke-width": 5 }) }, badan);
+        el("rect", { x: -44, y: o.duduk ? -110 : -160, width: 36, height: o.duduk ? 110 : 160, rx: 10, fill: cl, ...garis() }, badan);
+        el("rect", { x: 8, y: o.duduk ? -110 : -160, width: 36, height: o.duduk ? 110 : 160, rx: 10, fill: cl, ...garis() }, badan);
+        el("ellipse", { cx: -30, cy: 4, rx: 30, ry: 14, fill: HITAM }, badan); el("ellipse", { cx: 30, cy: 4, rx: 30, ry: 14, fill: HITAM }, badan);
+        const lengan = (sisi, sudut) => { const a = el("g", { transform: `translate(${sisi * 54} ${-296 + turun}) rotate(${sisi < 0 ? sudut : -sudut})` }, badan);
+          el("rect", { x: -16, y: -10, width: 32, height: 136, rx: 16, fill: bj, ...garis() }, a); el("circle", { cx: 0, cy: 136, r: 20, fill: kl, ...garis({ "stroke-width": 5 }) }, a); return a; };
+        const lk = lengan(-1, o.lKiri ?? 12), lka = lengan(1, o.lKanan ?? 12);
+        el("rect", { x: -66, y: -320 + turun, width: 132, height: 180, rx: 34, fill: bj, ...garis() }, badan);
+        if (o.kartu) { el("rect", { x: 14, y: -270 + turun, width: 36, height: 46, rx: 4, fill: "#fff", ...garis({ "stroke-width": 4 }) }, badan); }
+        const kepala = el("g", { transform: `translate(0 ${-400 + turun})` }, badan);
+        if (o.panjang) el("path", { d: "M -84 -10 C -90 -120 90 -120 84 -10 L 90 70 L 54 60 L 50 0 L -50 0 L -54 60 L -90 70 Z", fill: rb, ...garis({ "stroke-width": 5 }) }, kepala);
+        el("circle", { r: 74, fill: kl, ...garis() }, kepala);
+        if (o.wajah === "belakang") { el("circle", { r: 74, fill: rb, ...garis() }, kepala); return { g, badan, kepala, lk, lka }; }
+        el("path", { d: o.panjang ? "M -76 -4 C -80 -110 80 -110 76 -4 C 50 -60 -50 -60 -76 -4 Z" : "M -74 -6 C -86 -96 86 -100 74 -10 C 50 -50 10 -40 -6 -70 C -26 -40 -56 -46 -74 -6 Z", fill: rb, ...garis({ "stroke-width": 5 }) }, kepala);
+        if (o.kacamata) { el("circle", { cx: -28, cy: 0, r: 22, fill: "none", ...garis({ "stroke-width": 5 }) }, kepala); el("circle", { cx: 28, cy: 0, r: 22, fill: "none", ...garis({ "stroke-width": 5 }) }, kepala);
+          el("line", { x1: -6, y1: 0, x2: 6, y2: 0, ...garis({ "stroke-width": 5 }) }, kepala); }
+        const w = o.wajah || "senang";
+        if (w === "tawa") { el("path", { d: "M -42 -6 Q -28 -22 -14 -6 M 14 -6 Q 28 -22 42 -6", fill: "none", ...garis({ "stroke-width": 6 }) }, kepala);
+          el("path", { d: "M -34 18 L 34 18 C 32 62 -32 62 -34 18 Z", fill: "#8b1e2b", ...garis({ "stroke-width": 5 }) }, kepala); }
+        if (w === "senang" || w === "lega") { [-28, 28].forEach((x) => el("circle", { cx: x, cy: 0, r: 8, fill: HITAM }, kepala));
+          el("path", { d: w === "senang" ? "M -26 26 Q 0 50 26 26" : "M -18 30 Q 0 42 18 30", fill: "none", ...garis({ "stroke-width": 6 }) }, kepala); }
+        if (w === "sedih") { el("path", { d: "M -52 -22 L -14 -10 M 52 -22 L 14 -10", fill: "none", ...garis({ "stroke-width": 6 }) }, kepala);
+          el("path", { d: "M -44 10 Q -30 20 -16 10 M 16 10 Q 30 20 44 10", fill: "none", ...garis({ "stroke-width": 6 }) }, kepala);
+          el("path", { d: "M -20 46 Q 0 32 20 46", fill: "none", ...garis({ "stroke-width": 6 }) }, kepala); }
+        if (w === "marah") { el("path", { d: "M -52 -24 L -14 -10 M 52 -24 L 14 -10", fill: "none", ...garis({ "stroke-width": 7 }) }, kepala);
+          [-28, 28].forEach((x) => el("circle", { cx: x, cy: 4, r: 8, fill: HITAM }, kepala));
+          el("path", { d: "M -30 30 L 30 30 C 28 62 -28 62 -30 30 Z", fill: "#8b1e2b", ...garis({ "stroke-width": 5 }) }, kepala); }
+        if (w === "tegas") { [-28, 28].forEach((x) => el("circle", { cx: x, cy: 0, r: 8, fill: HITAM }, kepala));
+          el("path", { d: "M -48 -24 L -12 -18 M 48 -24 L 12 -18", fill: "none", ...garis({ "stroke-width": 6 }) }, kepala);
+          el("line", { x1: -18, y1: 36, x2: 18, y2: 36, ...garis({ "stroke-width": 6 }) }, kepala); }
+        if (w !== "tegas" && w !== "marah") { el("circle", { cx: -52, cy: 22, r: 14, fill: "url(#km-ht-pipi)" }, kepala); el("circle", { cx: 52, cy: 22, r: 14, fill: "url(#km-ht-pipi)" }, kepala); }
+        return { g, badan, kepala, lk, lka };
+      }
+      const taruh = (o, x, y, s, extra = "") => o.g.setAttribute("transform", `translate(${x} ${y}) scale(${s})${extra}`);
+      function hati(parent, x, y, s, fill = K.merah) { return el("path", { d: "M 0 30 C -60 -10 -40 -60 0 -30 C 40 -60 60 -10 0 30 Z", fill, ...garis({ "stroke-width": 5 }), transform: `translate(${x} ${y}) scale(${s})` }, parent); }
+      function balon(parent, lebar, tinggi, ekor, baris, size = 44) {
+        const g = el("g", {}, parent), w = lebar / 2, h = tinggi / 2, [ex, ey] = ekor;
+        el("path", { d: `M ${-w} ${-h + 40} C ${-w} ${-h - 10} ${w} ${-h - 10} ${w} ${-h + 40} L ${w} ${h - 40} C ${w} ${h + 10} ${-w} ${h + 10} ${-w} ${h - 40} Z`, fill: K.putih, ...garis({ "stroke-width": 6 }) }, g);
+        el("path", { d: `M ${ex - 26} ${h - 6} L ${ex} ${ey} L ${ex + 22} ${h - 6}`, fill: K.putih, ...garis({ "stroke-width": 6 }) }, g);
+        el("rect", { x: ex - 30, y: h - 16, width: 56, height: 14, fill: K.putih }, g);
+        baris.forEach((b, i) => tulis(g, 0, (i - (baris.length - 1) / 2) * size * 1.15 + size * 0.36, b, size, HITAM, "neue", { maxW: lebar - 40 }));
+        return g;
+      }
+      function kotak(parent, x, y, w, baris, size = 42, fill = K.kuning) {
+        const g = el("g", {}, parent), h = baris.length * size * 1.2 + 26;
+        el("rect", { x, y, width: w, height: h, fill, ...garis({ "stroke-width": 6 }) }, g);
+        baris.forEach((b, i) => tulis(g, x + w / 2, y + 13 + size * 0.95 + i * size * 1.2, b, size, HITAM, "neue", { maxW: w - 30 }));
+        return g;
+      }
+      function label(parent, x, y, w, s, size = 46) { const g = el("g", {}, parent); el("rect", { x, y: y - 64, width: w, height: 64, fill: HITAM }, g); tulis(g, x + w / 2, y - 16, s, size, K.kuning, "bang", { maxW: w - 30 }); return g; }
+      function ledakan(parent, rx, ry, fill, n = 24) { let d = ""; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = i % 2 ? 0.72 : 1; d += (i ? " L " : "M ") + (Math.cos(a) * rx * r).toFixed(1) + " " + (Math.sin(a) * ry * r).toFixed(1); }
+        return el("path", { d: d + " Z", fill, ...garis({ "stroke-width": 9 }) }, parent); }
+
+      // ---------- halaman & panel ----------
+      el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: K.krem }, AKAR);
+      el("rect", { x: 0, y: 0, width: 1080, height: 1920, fill: "url(#km-ht-krem)" }, AKAR);
+      const goyangG = el("g", {}, AKAR);
+      const URUT = ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "Z"], HAL = {};
+      URUT.forEach((k) => (HAL[k] = el("g", {}, goyangG)));
+      let nKlip = 0;
+      function panel(hal, x, y, w, h, bg) { const id = "km-k" + nKlip++; const cp = el("clipPath", { id }, DEFS); el("rect", { x, y, width: w, height: h }, cp);
+        const luar = el("g", {}, hal), dalam = el("g", { "clip-path": `url(#${id})` }, luar);
+        el("rect", { x, y, width: w, height: h, fill: bg }, dalam);
+        const bingkai = el("rect", { x, y, width: w, height: h, fill: "none", ...garis({ "stroke-width": 9 }) }, luar);
+        return { luar, dalam, bingkai, x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; }
+      const muncul = (p, t, a) => { const u = seg(t, a, a + 0.35); p.luar.style.display = u > 0 ? "" : "none";
+        p.luar.setAttribute("transform", `translate(${p.cx} ${p.cy}) scale(${(0.55 + 0.45 * outBack(u)).toFixed(3)}) rotate(${(-5 * (1 - u)).toFixed(2)}) translate(${-p.cx} ${-p.cy})`);
+        p.luar.setAttribute("opacity", Math.min(1, u * 2.5).toFixed(2)); return u; };
+
+      // ===== P1: cuma bercanda? =====
+      const p1a = panel(HAL.P1, 60, 400, 960, 250, K.merah);
+      const sinar = el("g", {}, p1a.dalam);
+      for (let i = 0; i < 24; i += 2) { const a1 = (i / 24) * Math.PI * 2, a2 = ((i + 1) / 24) * Math.PI * 2;
+        el("path", { d: `M 0 0 L ${Math.cos(a1) * 900} ${Math.sin(a1) * 900} L ${Math.cos(a2) * 900} ${Math.sin(a2) * 900} Z`, fill: K.merah2 }, sinar); }
+      const judul = el("g", {}, p1a.dalam);
+      tulis(judul, 548, 573, "CUMA BERCANDA?", 150, HITAM, "bang", { maxW: 900 });
+      tulis(judul, 540, 565, "CUMA BERCANDA?", 150, K.kuning, "bang", { stroke: HITAM, sw: 10, maxW: 900 });
+      const p1b = panel(HAL.P1, 60, 680, 590, 620, "url(#km-ht-kuning)");
+      el("rect", { x: 60, y: 1230, width: 590, height: 70, fill: "#e9c46a" }, p1b.dalam);
+      const penawa = [orang(p1b.dalam, { baju: "#2a9d8f", celana: "#264653", wajah: "tawa", lKiri: 30, lKanan: 100 }), orang(p1b.dalam, { baju: "#f4a261", celana: "#3d405b", rambut: "#4a3222", wajah: "tawa", lKiri: 30, lKanan: 100 })];
+      const ha = [[130, 1060, -12], [590, 1010, 8], [330, 1150, -6]].map(([x, y, r]) => { const g = el("g", {}, p1b.dalam); tulis(g, 0, 0, "HA!", 74, K.putih, "bang", { stroke: HITAM, sw: 8 }); return { g, x, y, r }; });
+      const balon1 = P(p1b.dalam, 370, 790); balon(balon1.g.appendChild(el("g", { transform: "scale(0.85)" })), 460, 200, [90, 160], ["Cuma bercanda", "kok! Wkwk..."], 50);
+      const p1c = panel(HAL.P1, 680, 680, 340, 620, "url(#km-ht-biru)");
+      const korban1 = el("g", { transform: "translate(850 1010)" }, p1c.dalam);
+      el("path", { d: "M -170 300 C -170 170 -110 130 0 130 C 110 130 170 170 170 300 Z", fill: K.biru, ...garis() }, korban1);
+      el("rect", { x: -26, y: 70, width: 52, height: 70, fill: K.kulit2, ...garis({ "stroke-width": 6 }) }, korban1);
+      const kepalaK = el("g", {}, korban1);
+      el("circle", { cx: 0, cy: -20, r: 112, fill: K.kulit, ...garis() }, kepalaK);
+      el("path", { d: "M -114 -10 C -130 -150 130 -160 114 -20 C 96 -60 70 -76 40 -70 C 10 -100 -40 -100 -60 -70 C -90 -70 -106 -50 -114 -10 Z", fill: "#2b2118", ...garis({ "stroke-width": 5 }) }, kepalaK);
+      el("path", { d: "M -64 -18 L -22 -6 M 64 -18 L 22 -6 M -56 14 Q -42 26 -28 14 M 28 14 Q 42 26 56 14 M -22 62 Q 0 48 22 62", fill: "none", ...garis({ "stroke-width": 6 }) }, kepalaK);
+      const airMata = el("path", { d: "M 0 -14 C -9 2 -7 12 0 12 C 7 12 9 2 0 -14 Z", fill: "#7fc8f8", ...garis({ "stroke-width": 4 }) }, kepalaK);
+      const ket1 = P(p1c.dalam, 850, 756); kotak(ket1.g, -150, -60, 300, ["Tapi dia", "terluka..."], 42);
+      const cap1 = P(HAL.P1, 540, 1150);
+      el("rect", { x: -330, y: -70, width: 660, height: 140, fill: K.merah, ...garis({ "stroke-width": 9 }) }, cap1.g);
+      tulis(cap1.g, 0, 32, "ITU PERUNDUNGAN!", 96, K.putih, "bang", { stroke: HITAM, sw: 10, maxW: 620 });
+
+      // ===== P2: bentuk perundungan =====
+      const judul2 = P(HAL.P2, 540, 420);
+      el("rect", { x: -330, y: -36, width: 660, height: 72, fill: HITAM }, judul2.g); tulis(judul2.g, 0, 22, "BENTUK PERUNDUNGAN", 62, K.kuning, "bang", { maxW: 620 });
+      const p2 = [panel(HAL.P2, 60, 470, 470, 390, "url(#km-ht-merah)"), panel(HAL.P2, 550, 470, 470, 390, "url(#km-ht-kuning)"),
+        panel(HAL.P2, 60, 880, 470, 390, "url(#km-ht-biru)"), panel(HAL.P2, 550, 880, 470, 390, "url(#km-ht-ungu)")];
+      // fisik: mendorong
+      const dorong = orang(p2[0].dalam, { baju: "#f4a261", celana: "#3d405b", wajah: "marah", lKiri: 82, lKanan: 82 }); taruh(dorong, 190, 800, 0.55, " rotate(6)");
+      const terdorong = orang(p2[0].dalam, { baju: K.biru, celana: "#264653", wajah: "sedih", lKiri: 50, lKanan: 50 });
+      const garisGerak = el("g", {}, p2[0].dalam);
+      [600, 640, 680].forEach((y) => el("line", { x1: 250, y1: y, x2: 300, y2: y, ...garis({ "stroke-width": 6 }) }, garisGerak));
+      tulis(p2[0].dalam, 300, 518, "DORONG!", 42, K.kuning, "bang", { stroke: HITAM, sw: 7 });
+      label(p2[0].luar, 60, 860, 470, "FISIK");
+      // verbal: ejekan
+      const pengejek = orang(p2[1].dalam, { baju: "#2a9d8f", celana: "#264653", wajah: "marah", lKiri: 20, lKanan: 70 }); taruh(pengejek, 670, 800, 0.52);
+      const diejek = orang(p2[1].dalam, { baju: "#e76f51", celana: "#3d405b", rambut: "#4a3222", panjang: true, wajah: "sedih", lKiri: 10, lKanan: 10 }); taruh(diejek, 910, 800, 0.52);
+      const ejek = P(p2[1].dalam, 760, 525); el("path", { d: "M -100 -46 L 100 -46 L 100 30 L -10 30 L -40 60 L -40 30 L -100 30 Z", fill: K.putih, ...garis({ "stroke-width": 6 }) }, ejek.g);
+      tulis(ejek.g, 0, 8, "#@%&!", 56, K.merah, "bang", { stroke: HITAM, sw: 4 });
+      label(p2[1].luar, 550, 860, 470, "EJEKAN & JULUKAN");
+      // sosial: dikucilkan
+      const kelompok = [orang(p2[2].dalam, { baju: "#f4a261", wajah: "belakang" }), orang(p2[2].dalam, { baju: "#2a9d8f", wajah: "belakang", rambut: "#4a3222" }), orang(p2[2].dalam, { baju: "#e76f51", wajah: "belakang", panjang: true })];
+      [[120, 0.5], [210, 0.53], [300, 0.5]].forEach(([x, s], i) => taruh(kelompok[i], x, 1190, s));
+      const sendiri = orang(p2[2].dalam, { baju: K.biru, celana: "#264653", wajah: "sedih", lKiri: 8, lKanan: 8 }); taruh(sendiri, 450, 1200, 0.5);
+      tulis(p2[2].dalam, 450, 940, "...", 70, HITAM, "bang");
+      label(p2[2].luar, 60, 1270, 470, "DIKUCILKAN");
+      // dunia maya: HP
+      const hp = el("g", { transform: "translate(785 1060)" }, p2[3].dalam);
+      el("rect", { x: -110, y: -170, width: 220, height: 330, rx: 30, fill: "#333", ...garis() }, hp);
+      el("rect", { x: -92, y: -146, width: 184, height: 280, rx: 12, fill: K.putih }, hp);
+      const komen = ["Hahaha...", "Malu-maluin!", "Sebarin aja!"].map((s, i) => { const g = el("g", {}, hp);
+        el("rect", { x: -84, y: -24, width: 168, height: 48, rx: 14, fill: i % 2 ? "#ffd3d6" : "#e6dcff", ...garis({ "stroke-width": 4 }) }, g);
+        tulis(g, 0, 10, s, 26, HITAM, "neue", { maxW: 150 }); return g; });
+      label(p2[3].luar, 550, 1270, 470, "HINAAN DI MEDSOS");
+
+      // ===== P3: luka tak terlihat =====
+      const p3 = panel(HAL.P3, 60, 400, 960, 900, "url(#km-ht-biru)");
+      const pudar = el("rect", { x: 60, y: 400, width: 960, height: 900, fill: "#8e9aa6", opacity: 0 }, p3.dalam);
+      el("rect", { x: 60, y: 1180, width: 960, height: 120, fill: "#b8c4cf" }, p3.dalam);
+      const jauh = el("g", { opacity: 0.55 }, p3.dalam);
+      [[800, 1.0], [880, 1.06], [960, 0.98]].forEach(([x, s], i) => { const o = orang(jauh, { baju: "#5c6670", celana: "#3c444c", rambut: "#2b2118", wajah: "tawa", lKiri: 40, lKanan: 140 - i * 30 }); taruh(o, x, 900, 0.36 * s); });
+      const duduk = el("g", { transform: "translate(470 1190) scale(1.25)" }, p3.dalam);
+      el("rect", { x: -82, y: -270, width: 164, height: 200, rx: 40, fill: K.biru, ...garis() }, duduk);
+      [-46, 46].forEach((x) => { el("rect", { x: x - 26, y: -150, width: 52, height: 150, rx: 18, fill: "#264653", ...garis() }, duduk); el("ellipse", { cx: x, cy: 2, rx: 34, ry: 15, fill: HITAM }, duduk); });
+      [-46, 46].forEach((x) => el("circle", { cx: x, cy: -150, r: 34, fill: "#264653", ...garis() }, duduk));
+      const kepalaD = el("g", { transform: "translate(0 -250)" }, duduk);
+      el("circle", { r: 72, fill: K.kulit, ...garis() }, kepalaD);
+      el("path", { d: "M -74 -6 C -86 -96 86 -100 74 -10 C 50 -50 10 -40 -6 -70 C -26 -40 -56 -46 -74 -6 Z", fill: "#2b2118", ...garis({ "stroke-width": 5 }) }, kepalaD);
+      el("path", { d: "M -48 -10 L -14 0 M 48 -10 L 14 0 M -40 18 Q -28 26 -16 18 M 16 18 Q 28 26 40 18", fill: "none", ...garis({ "stroke-width": 6 }) }, kepalaD);
+      el("rect", { x: -110, y: -186, width: 220, height: 44, rx: 22, fill: K.biru, ...garis() }, duduk);
+      [-110, 110].forEach((x) => el("circle", { cx: x, cy: -164, r: 22, fill: K.kulit, ...garis({ "stroke-width": 5 }) }, duduk));
+      const hatiP3 = el("g", {}, p3.dalam); hati(hatiP3, 0, 0, 1.4, "rgba(230,57,70,0.8)");
+      el("path", { d: "M 0 -44 L -12 -16 L 10 4 L -6 30", fill: "none", ...garis({ "stroke-width": 6 }), transform: "scale(1.4)" }, hatiP3);
+      const ket3a = P(p3.dalam, 400, 470); kotak(ket3a.g, -300, -42, 600, ["Lukanya tidak selalu terlihat..."], 42);
+      const ket3b = P(p3.dalam, 740, 620); kotak(ket3b.g, -230, -70, 460, ["Takut bicara.", "Sering menyendiri."], 42, K.putih);
+
+      // ===== P4: bukan salahmu, ceritakan =====
+      const p4a = panel(HAL.P4, 60, 400, 960, 420, "url(#km-ht-kuning)");
+      const bercerita = orang(p4a.dalam, { baju: K.biru, celana: "#264653", wajah: "lega", lKiri: 14, lKanan: 40 }); taruh(bercerita, 230, 800, 0.82);
+      const balon4 = P(p4a.dalam, 560, 520); balon(balon4.g, 420, 150, [-150, 120], ["Aku mau cerita..."], 46);
+      const bukan = P(p4a.dalam, 730, 715);
+      el("rect", { x: -260, y: -56, width: 520, height: 112, fill: K.hijau, ...garis({ "stroke-width": 8 }) }, bukan.g);
+      tulis(bukan.g, 0, 28, "BUKAN SALAHMU!", 82, K.putih, "bang", { stroke: HITAM, sw: 8, maxW: 480 });
+      const p4 = [panel(HAL.P4, 60, 850, 300, 420, "url(#km-ht-merah)"), panel(HAL.P4, 390, 850, 300, 420, "url(#km-ht-hijau)"), panel(HAL.P4, 720, 850, 300, 420, "url(#km-ht-ungu)")];
+      const ibu = orang(p4[0].dalam, { baju: "#e27a9a", celana: "#5a3d5c", rambut: "#3a2a20", panjang: true, wajah: "senang", lKiri: 30, lKanan: 30 }); taruh(ibu, 210, 1210, 0.66);
+      const guru = orang(p4[1].dalam, { baju: "#a0522d", celana: "#3d405b", rambut: "#2b2118", kacamata: true, kartu: true, wajah: "senang", lKiri: 12, lKanan: 30 }); taruh(guru, 540, 1210, 0.66);
+      const teman = orang(p4[2].dalam, { baju: "#f4a261", celana: "#3d405b", rambut: "#4a3222", wajah: "senang", lKiri: 12, lKanan: 120 }); taruh(teman, 870, 1210, 0.62);
+      [[300, 900], [630, 900], [960, 900]].forEach(([x, y]) => hati(el("g", {}, p4[[300, 630, 960].indexOf(x)].dalam), x, y, 0.7));
+      ["KELUARGA", "GURU", "TEMAN"].forEach((s, i) => label(p4[i].luar, [60, 390, 720][i], 1270, 300, s, 44));
+
+      // ===== P5: kalau kamu melihatnya =====
+      const p5 = [panel(HAL.P5, 60, 400, 470, 430, "url(#km-ht-jingga)"), panel(HAL.P5, 550, 400, 470, 430, "url(#km-ht-ungu)"), panel(HAL.P5, 60, 860, 960, 410, "url(#km-ht-hijau)")];
+      const penolak = orang(p5[0].dalam, { baju: "#2a9d8f", celana: "#264653", wajah: "tegas", lKiri: 12, lKanan: 150 }); taruh(penolak, 200, 760, 0.66);
+      const haX = el("g", { transform: "translate(400 560)" }, p5[0].dalam);
+      tulis(haX, 0, 0, "HA HA", 64, "#bbb", "bang", { stroke: HITAM, sw: 5 });
+      el("path", { d: "M -90 -60 L 90 20 M 90 -60 L -90 20", fill: "none", stroke: K.merah, "stroke-width": 14, "stroke-linecap": "round" }, haX);
+      label(p5[0].luar, 60, 830, 470, "JANGAN IKUT TERTAWA");
+      const hp5 = el("g", { transform: "translate(785 600)" }, p5[1].dalam);
+      el("rect", { x: -100, y: -150, width: 200, height: 300, rx: 28, fill: "#333", ...garis() }, hp5);
+      el("rect", { x: -82, y: -128, width: 164, height: 250, rx: 10, fill: K.putih }, hp5);
+      el("rect", { x: -66, y: -100, width: 132, height: 90, rx: 8, fill: "#ddd" }, hp5);
+      el("rect", { x: -66, y: 20, width: 132, height: 56, rx: 28, fill: "#3b82c4", ...garis({ "stroke-width": 4 }) }, hp5); tulis(hp5, 0, 58, "BAGIKAN", 30, K.putih, "bang");
+      const larang = el("g", { transform: "translate(0 48)" }, hp5);
+      el("circle", { r: 70, fill: "none", stroke: K.merah, "stroke-width": 14 }, larang); el("line", { x1: -50, y1: -50, x2: 50, y2: 50, stroke: K.merah, "stroke-width": 14 }, larang);
+      label(p5[1].luar, 550, 830, 470, "JANGAN SEBARKAN");
+      const penemani = orang(p5[2].dalam, { baju: "#2a9d8f", celana: "#264653", wajah: "senang", lKiri: 12, lKanan: 100 }); taruh(penemani, 280, 1210, 0.62);
+      const ditemani = orang(p5[2].dalam, { baju: K.biru, celana: "#264653", wajah: "lega", lKiri: 12, lKanan: 12 }); taruh(ditemani, 420, 1210, 0.6);
+      const lapor = P(p5[2].dalam, 760, 1010);
+      ledakan(lapor.g, 220, 110, K.kuning); tulis(lapor.g, 0, 24, "LAPORKAN!", 74, K.merah, "bang", { stroke: HITAM, sw: 6, maxW: 340 });
+      label(p5[2].luar, 60, 1270, 960, "TEMANI KORBANNYA");
+
+      // ===== P6: orang tua & guru, dengarkan =====
+      const p6 = panel(HAL.P6, 60, 400, 960, 900, "url(#km-ht-jingga)");
+      el("rect", { x: 60, y: 1190, width: 960, height: 110, fill: "#e9c46a" }, p6.dalam);
+      const anak6 = orang(p6.dalam, { baju: K.biru, celana: "#264653", wajah: "lega", lKiri: 14, lKanan: 30 }); taruh(anak6, 330, 1230, 0.78);
+      const dewasa = orang(p6.dalam, { baju: "#a0522d", celana: "#3d405b", rambut: "#3a2a20", panjang: true, wajah: "senang", duduk: true, lKiri: 40, lKanan: 70 }); taruh(dewasa, 720, 1230, 0.92);
+      const balon6 = P(p6.dalam, 330, 690); balon(balon6.g, 380, 140, [20, 120], ["Tadi di sekolah..."], 42);
+      const hati6 = el("g", {}, p6.dalam); hati(hati6, 0, 0, 1);
+      const ket6a = P(p6.dalam, 300, 470); kotak(ket6a.g, -220, -40, 440, ["Orang tua & guru:"], 42);
+      const dengar = P(p6.dalam, 720, 600); ledakan(dengar.g, 240, 110, K.kuning); tulis(dengar.g, 0, 26, "DENGARKAN!", 78, K.merah, "bang", { stroke: HITAM, sw: 6, maxW: 360 });
+      const ket6b = P(p6.dalam, 540, 1245); kotak(ket6b.g, -280, -40, 560, ["Jangan disepelekan."], 44, K.putih);
+
+      // ===== P7: hotline UPTD PPA Kabupaten Kapuas (permintaan klien) =====
+      const p7 = panel(HAL.P7, 60, 400, 960, 900, "url(#km-ht-ungu)");
+      const sapa = P(p7.dalam, 540, 570);
+      tulis(sapa.g, 7, 7, "HOTLINE PENGADUAN", 120, HITAM, "bang", { maxW: 860 }); tulis(sapa.g, 0, 0, "HOTLINE PENGADUAN", 120, K.merah, "bang", { stroke: HITAM, sw: 10, maxW: 860 });
+      tulis(sapa.g, 0, 72, "Ayo berani melapor!", 46, HITAM, "neue", { maxW: 820 });
+      const telp = P(p7.dalam, 540, 860);
+      el("rect", { x: -420, y: -100, width: 840, height: 200, rx: 26, fill: K.putih, ...garis({ "stroke-width": 7 }) }, telp.g);
+      const ikT = el("g", { transform: "translate(-320 0)" }, telp.g); el("circle", { r: 62, fill: "#7b2cbf", ...garis({ "stroke-width": 6 }) }, ikT);
+      el("path", { d: "M -26 -30 C -38 -10 -10 30 28 30 L 34 14 L 16 4 L 8 14 C -4 8 -10 -2 -14 -12 L -4 -20 L -12 -38 Z", fill: K.putih, ...garis({ "stroke-width": 4 }), transform: "scale(1.15)" }, ikT);
+      tulis(telp.g, -232, -18, "UPTD PPA", 84, "#7b2cbf", "bang", { anchor: "start", maxW: 620 });
+      tulis(telp.g, -232, 36, "Kabupaten Kapuas", 44, HITAM, "neue", { anchor: "start", maxW: 620 });
+      tulis(telp.g, -232, 78, "Unit Pelaksana Teknis Daerah Perlindungan Perempuan dan Anak", 24, "#444", "neue", { anchor: "start", maxW: 620 });
+      const wa = P(p7.dalam, 540, 1120);
+      el("rect", { x: -420, y: -90, width: 840, height: 180, rx: 26, fill: K.putih, ...garis({ "stroke-width": 7 }) }, wa.g);
+      const ikW = el("g", { transform: "translate(-320 0)" }, wa.g); el("circle", { r: 62, fill: K.hijau, ...garis({ "stroke-width": 6 }) }, ikW);
+      el("path", { d: "M -32 -22 C -32 -34 32 -34 32 -22 L 32 10 C 32 22 -6 22 -10 22 L -26 36 L -22 22 C -32 20 -32 16 -32 10 Z", fill: K.putih, ...garis({ "stroke-width": 4 }), transform: "scale(1.15)" }, ikW);
+      tulis(wa.g, -232, -20, "WhatsApp", 44, HITAM, "neue", { anchor: "start" }); tulis(wa.g, -232, 58, "0812-2048-4101", 92, K.hijau, "bang", { anchor: "start", maxW: 620 });
+      const sorot = el("rect", { x: 106, y: 1016, width: 868, height: 208, rx: 34, fill: "none", stroke: K.merah, "stroke-width": 10, "stroke-dasharray": "26 16" }, p7.dalam);
+      const panah7 = el("path", { d: "M 0 0 L 60 -30 L 60 -12 L 120 -12 L 120 12 L 60 12 L 60 30 Z", fill: K.kuning, ...garis({ "stroke-width": 6 }) }, p7.dalam);
+
+      // ===== P8: berani bersuara =====
+      const p8 = panel(HAL.P8, 60, 400, 960, 900, "url(#km-ht-kuning)");
+      const sinar8 = el("g", {}, p8.dalam);
+      for (let i = 0; i < 24; i += 2) { const a1 = (i / 24) * Math.PI * 2, a2 = ((i + 1) / 24) * Math.PI * 2;
+        el("path", { d: `M 0 0 L ${Math.cos(a1) * 1200} ${Math.sin(a1) * 1200} L ${Math.cos(a2) * 1200} ${Math.sin(a2) * 1200} Z`, fill: "#ffe08a" }, sinar8); }
+      const barisan = [["#f4a261", "#4a3222", false], ["#2a9d8f", "#2b2118", false], [K.biru, "#2b2118", false], ["#e76f51", "#3a2a20", true], ["#9b5de5", "#2b2118", false]].map(([b, r, pj], i) =>
+        ({ o: orang(p8.dalam, { baju: b, rambut: r, panjang: pj, celana: "#3d405b", wajah: "senang", lKiri: 150, lKanan: 150 }), x: 170 + i * 185 }));
+      const pita8 = P(p8.dalam, 540, 470);
+      el("rect", { x: -440, y: -46, width: 880, height: 92, fill: HITAM }, pita8.g); tulis(pita8.g, 0, 20, "BERANI BERSUARA, BERANI PEDULI!", 58, K.kuning, "bang", { maxW: 840 });
+      const stop8 = P(HAL.P8, 540, 700); ledakan(stop8.g, 380, 200, K.merah, 28);
+      tulis(stop8.g, 0, 30, "STOP!", 190, K.putih, "bang", { stroke: HITAM, sw: 14 });
+      const pitaStop = el("g", { transform: "translate(0 160) rotate(-4)" }, stop8.g);
+      el("rect", { x: -300, y: -54, width: 600, height: 108, fill: HITAM }, pitaStop); tulis(pitaStop, 0, 30, "PERUNDUNGAN", 84, K.kuning, "bang");
+
+      // ===== Z: penutup gabungan =====
+      const Z = HAL.Z;
+      const kartuLogo = P(Z, 540, 410);
+      el("rect", { x: -290, y: -110, width: 580, height: 220, fill: K.putih, ...garis({ "stroke-width": 9 }) }, kartuLogo.g);
+      el("image", { href: "assets/img/logo-1.png", x: -222, y: -95, width: 166, height: 190 }, kartuLogo.g);
+      el("image", { href: "assets/img/logo-2.png", x: 40, y: -98, width: 196, height: 196 }, kartuLogo.g);
+      const slogan = P(Z, 540, 586);
+      el("rect", { x: -300, y: -46, width: 600, height: 92, fill: K.kuning, ...garis({ "stroke-width": 8 }) }, slogan.g);
+      tulis(slogan.g, 0, 26, KX.slogan, 76, HITAM, "bang", { maxW: 560 });
+      const foto = el("g", {}, Z);
+      el("rect", { x: 310, y: 660, width: 460, height: 540, fill: "url(#km-ht-biru)" }, foto);
+      el("image", { href: "assets/img/foto-penutup.png", x: 340, y: 658, width: 400, height: 542, "clip-path": "url(#km-klip-foto)" }, foto);
+      el("rect", { x: 310, y: 660, width: 460, height: 540, fill: "none", ...garis({ "stroke-width": 10 }) }, foto);
+      const nama = el("g", {}, Z); tulis(nama, 540, 1302, KX.nama, 62, HITAM, "neue", { maxW: 820 });
+      const jabatan = el("g", {}, Z); tulis(jabatan, 540, 1370, KX.jabatan, 42, "#333", "neue", { maxW: 820 });
+      const bintangZ = [[190, 420], [890, 400], [220, 960], [870, 980]].map(([x, y], i) => { const o = P(Z, x, y); ledakan(o.g, 44, 44, [K.kuning, K.merah, "#7fc8f8", "#a8dfb5"][i], 16); return o; });
+
+      // ---------- pita logo ----------
+      const logo = el("g", {}, AKAR);
+      el("rect", { x: 112, y: 240, width: 560, height: 128, rx: 22, fill: K.putih, ...garis({ "stroke-width": 6 }) }, logo);
+      el("image", { href: "assets/img/logo-1.png", x: 134, y: 248, width: 98, height: 112 }, logo);
+      el("image", { href: "assets/img/logo-2.png", x: 244, y: 248, width: 112, height: 112 }, logo);
+      el("text", { x: 374, y: 294, "font-size": 34, fill: "#1f6b3a", class: "neue" }, logo).textContent = KX.instansi1;
+      el("text", { x: 374, y: 340, "font-size": 40, fill: HITAM, class: "neue" }, logo).textContent = KX.instansi2;
+
+      // ---------- caption ----------
+      const capG = el("g", {}, AKAR), TEKAN = new Set(DATA.TEKAN);
+      const capEl = DATA.CAP.map((c) => {
+        const g = el("g", {}, capG), n = c.baris.length;
+        const r = el("rect", { x: 0, y: 1342, width: 10, height: 28 + n * 60, fill: K.putih, ...garis({ "stroke-width": 5 }) }, g);
+        const lines = c.baris.map((b, j) => { const tx = el("text", { x: 540, y: 1342 + 64 + j * 60, "font-size": 48, fill: HITAM, "text-anchor": "middle", class: "neue" }, g);
+          b.split(" ").forEach((wd, q) => { const ts = el("tspan", {}, tx); ts.textContent = (q ? " " : "") + wd;
+            if (TEKAN.has(wd.toLowerCase().replace(/[^a-z0-9]/g, ""))) ts.setAttribute("fill", K.merah2); }); return tx; });
+        return { g, r, lines, a: c.a, b: c.b };
+      });
+
+      function renderAt(t) {
+        pasList.forEach(([e, w]) => pas(e, w));
+        // pergantian halaman: halaman baru masuk dari kanan
+        URUT.forEach((k, i) => { const a = S[k], b = i + 1 < URUT.length ? S[URUT[i + 1]] : DUR + 10;
+          const on = t >= a && t < b + 0.45; HAL[k].style.display = on ? "" : "none"; if (!on) return;
+          const pin = i === 0 ? 1 : inOut(seg(t, a, a + 0.42)), pout = inOut(seg(t, b, b + 0.42));
+          HAL[k].setAttribute("transform", `translate(${(1080 * (1 - pin) - 1080 * pout).toFixed(1)} 0) rotate(${(3 * (1 - pin) - 3 * pout).toFixed(2)} 540 960)`); });
+        const hentak = Math.max(t > T.p1cap ? Math.exp(-(t - T.p1cap) * 8) * 0.7 : 0, t > T.p8stop + 0.1 ? Math.exp(-(t - T.p8stop - 0.1) * 7) : 0);
+        goyangG.setAttribute("transform", `translate(${(16 * Math.sin(t * 61) * hentak).toFixed(1)} ${(12 * Math.cos(t * 53) * hentak).toFixed(1)})`);
+        // ---- P1 ----
+        if (t < S.P2 + 0.5) {
+          sinar.setAttribute("transform", `translate(540 525) rotate(${(t * 12).toFixed(1)})`);
+          judul.setAttribute("transform", `translate(540 525) scale(${(1 + 0.03 * Math.sin(t * 6)).toFixed(3)}) rotate(-2) translate(-540 -525)`);
+          muncul(p1b, t, T.p1b); muncul(p1c, t, T.p1c);
+          penawa.forEach((a, i) => { taruh(a, [210, 440][i], 1250 - Math.abs(Math.sin(t * 9 + i * 1.3)) * 14, 0.82);
+            a.badan.setAttribute("transform", `rotate(${(4 * Math.sin(t * 9 + i)).toFixed(2)} 0 -200)`); });
+          ha.forEach((h, i) => { const p = seg(t, T.p1b + 0.5 + i * 0.18, T.p1b + 0.75 + i * 0.18); h.g.style.display = p > 0 ? "" : "none";
+            h.g.setAttribute("transform", `translate(${h.x} ${(h.y + 6 * Math.sin(t * 10 + i)).toFixed(1)}) rotate(${h.r}) scale(${outBack(p).toFixed(3)})`); });
+          pop(balon1, t, T.p1balon);
+          const sedih = seg(t, T.p1c + 0.4, T.p1c + 0.8);
+          kepalaK.setAttribute("transform", `rotate(${(6 * sedih).toFixed(2)}) translate(0 ${(8 * sedih + 2 * Math.sin(t * 2)).toFixed(1)})`);
+          const am = seg(t, T.p1c + 0.6, T.p1c + 1.8); airMata.style.display = am > 0 ? "" : "none";
+          airMata.setAttribute("transform", `translate(-42 ${(26 + 70 * am).toFixed(1)}) scale(${(0.4 + 0.8 * Math.min(1, am * 3)).toFixed(2)})`);
+          pop(ket1, t, T.p1c + 0.45);
+          const cp = seg(t, T.p1cap, T.p1cap + 0.22); cap1.g.style.display = cp > 0 ? "" : "none";
+          cap1.g.setAttribute("transform", `translate(540 1150) scale(${(2.6 - 1.6 * outC(cp)).toFixed(3)}) rotate(-7)`); cap1.g.setAttribute("opacity", Math.min(1, cp * 3).toFixed(2));
+        }
+        // ---- P2 ----
+        if (t >= S.P2 && t < S.P3 + 0.5) {
+          pop(judul2, t, T.p2judul);
+          p2.forEach((p, i) => muncul(p, t, T.p2[i]));
+          const d = seg(t, T.p2[0] + 0.3, T.p2[0] + 0.6);
+          taruh(terdorong, 400 + 40 * outC(d), 800, 0.54, ` rotate(${(14 * outC(d)).toFixed(1)})`);
+          garisGerak.setAttribute("opacity", (d * (1 - seg(t, T.p2[0] + 1.2, T.p2[0] + 1.6))).toFixed(2));
+          pop(ejek, t, T.p2[1] + 0.3, 0.3, ` rotate(${(4 * Math.sin(t * 20)).toFixed(1)})`);
+          komen.forEach((g, i) => { const p = seg(t, T.p2[3] + 0.3 + i * 0.35, T.p2[3] + 0.6 + i * 0.35);
+            g.style.display = p > 0 ? "" : "none"; g.setAttribute("transform", `translate(0 ${(-90 + i * 66 + 30 * (1 - outBack(p))).toFixed(1)})`); });
+        }
+        // ---- P3 ----
+        if (t >= S.P3 && t < S.P4 + 0.5) {
+          pudar.setAttribute("opacity", (0.45 * seg(t, S.P3 + 0.3, S.P4 - 0.3)).toFixed(3));
+          pop(ket3a, t, T.p3kotak); pop(ket3b, t, T.p3kotak2);
+          const hp = seg(t, T.p3hati, T.p3hati + 0.5);
+          hatiP3.style.display = hp > 0 ? "" : "none";
+          hatiP3.setAttribute("transform", `translate(220 ${(880 - 20 * Math.sin(t * 2)).toFixed(1)}) scale(${(outBack(hp) * (1 + 0.05 * Math.sin(t * 7))).toFixed(3)})`);
+          hatiP3.setAttribute("opacity", (0.85 * hp).toFixed(2));
+          kepalaD.setAttribute("transform", `translate(0 ${(-250 + 3 * Math.sin(t * 1.6)).toFixed(1)}) rotate(${(-3 + 2 * Math.sin(t * 1.3)).toFixed(1)})`);
+        }
+        // ---- P4 ----
+        if (t >= S.P4 && t < S.P5 + 0.5) {
+          muncul(p4a, t, S.P4); pop(balon4, t, T.p4atas); pop(bukan, t, T.p4bukan, 0.3, " rotate(-4)");
+          p4.forEach((p, i) => muncul(p, t, T.p4[i]));
+        }
+        // ---- P5 ----
+        if (t >= S.P5 && t < S.P6 + 0.5) {
+          p5.forEach((p, i) => muncul(p, t, T.p5[i]));
+          haX.setAttribute("transform", `translate(400 560) rotate(${(4 * Math.sin(t * 3)).toFixed(1)})`);
+          larang.setAttribute("transform", `translate(0 48) scale(${outBack(seg(t, T.p5[1] + 0.3, T.p5[1] + 0.6)).toFixed(3)})`);
+          taruh(penemani, 280 + 40 * outC(seg(t, T.p5[2] + 0.2, T.p5[2] + 0.8)), 1210, 0.62);
+          pop(lapor, t, T.p5lapor, 0.3, ` rotate(${(-3 + 2 * Math.sin(t * 8)).toFixed(1)})`);
+        }
+        // ---- P6 ----
+        if (t >= S.P6 && t < S.P7 + 0.5) {
+          pop(ket6a, t, T.p6); pop(balon6, t, T.p6 + 0.35); pop(dengar, t, T.p6dengar, 0.3, ` rotate(${(-4 + 2 * Math.sin(t * 6)).toFixed(1)})`); pop(ket6b, t, T.p6sepele);
+          const hd = seg(t, T.p6dengar + 0.2, T.p6dengar + 0.6); hati6.style.display = hd > 0 ? "" : "none";
+          hati6.setAttribute("transform", `translate(525 ${(880 - 30 * outC(hd)).toFixed(1)}) scale(${(outBack(hd) * (1 + 0.08 * Math.sin(t * 7))).toFixed(3)})`);
+        }
+        // ---- P7 ----
+        if (t >= S.P7 && t < S.P8 + 0.5) {
+          pop(sapa, t, T.p7sapa); pop(telp, t, T.p7telp); pop(wa, t, T.p7wa);
+          const sl = seg(t, T.p7layar, T.p7layar + 0.3); sorot.style.display = sl > 0 ? "" : "none"; sorot.setAttribute("stroke-dashoffset", (-t * 60).toFixed(1)); sorot.setAttribute("opacity", sl.toFixed(2));
+          panah7.style.display = "none"; panah7.setAttribute("transform", `translate(${(960 + 14 * Math.sin(t * 8)).toFixed(1)} 1030) rotate(180) scale(${outBack(sl).toFixed(3)})`);
+        }
+        // ---- P8 ----
+        if (t >= S.P8 && t < S.Z + 0.5) {
+          sinar8.setAttribute("transform", `translate(540 900) rotate(${(t * 15).toFixed(1)})`);
+          barisan.forEach((b, i) => { const p = seg(t, T.p8 + i * 0.08, T.p8 + 0.4 + i * 0.08); b.o.g.style.display = p > 0 ? "" : "none";
+            taruh(b.o, b.x, 1250 + 300 * (1 - outBack(p)) - Math.abs(Math.sin(t * 6 + i)) * 16 * p, 0.58); });
+          pop(pita8, t, T.p8pita);
+          const sp = seg(t, T.p8stop, T.p8stop + 0.25); stop8.g.style.display = sp > 0 ? "" : "none";
+          stop8.g.setAttribute("transform", `translate(540 720) scale(${(3 - 2.1 * outC(sp) + 0.03 * Math.sin(t * 8) * (sp >= 1 ? 1 : 0)).toFixed(3)}) rotate(${(-6 + 4 * (1 - sp)).toFixed(1)})`);
+          stop8.g.setAttribute("opacity", Math.min(1, sp * 3).toFixed(2));
+        }
+        // ---- Z ----
+        if (t >= S.Z) {
+          pop(kartuLogo, t, T.kartuLogo); pop(slogan, t, T.sehat, 0.35, " rotate(-2)");
+          const fp = seg(t, T.foto, T.foto + 0.4); foto.style.display = fp > 0 ? "" : "none";
+          foto.setAttribute("transform", `translate(540 930) scale(${outBack(fp).toFixed(3)}) rotate(${(-6 * (1 - fp)).toFixed(1)}) translate(-540 -930)`);
+          [[nama, T.nama], [jabatan, T.jabatan]].forEach(([g, a]) => { const p = seg(t, a, a + 0.4); g.style.display = p > 0 ? "" : "none";
+            g.setAttribute("opacity", p.toFixed(2)); g.setAttribute("transform", `translate(0 ${(30 * (1 - outC(p))).toFixed(1)})`); });
+          bintangZ.forEach((o, i) => pop(o, t, T.bintang + i * 0.12, 0.35, ` rotate(${(t * 30 * (i % 2 ? -1 : 1)).toFixed(1)})`));
+        }
+        const zp = inOut(seg(t, S.Z, S.Z + 0.42));
+        logo.style.display = zp < 1 ? "" : "none"; logo.setAttribute("transform", `translate(0 ${(-260 * zp).toFixed(1)})`);
+        capEl.forEach((c) => { const on = t >= c.a && t < c.b && t < T_END; c.g.style.display = on ? "" : "none"; if (!on) return;
+          const w = Math.min(1000, Math.max(...c.lines.map((l) => { pas(l, 920); return l.getComputedTextLength(); })) + 72);
+          c.r.setAttribute("x", (540 - w / 2).toFixed(1)); c.r.setAttribute("width", w.toFixed(1)); });
+      }
+      window.addEventListener("hf-seek", (ev) => renderAt(ev.detail.time));
+      renderAt(0);
+      window.__timelines["komik"] = gsap.timeline({ paused: true });
+    })();
+  </script>
+</template>

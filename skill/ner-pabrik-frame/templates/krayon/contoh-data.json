@@ -1,0 +1,257 @@
+{
+ "W": [
+  [
+   0.0,
+   5.49
+  ],
+  [
+   5.89,
+   14.64
+  ],
+  [
+   15.04,
+   24.4
+  ],
+  [
+   24.8,
+   30.57
+  ],
+  [
+   30.97,
+   37.72
+  ],
+  [
+   38.12,
+   45.91
+  ],
+  [
+   46.31,
+   49.64
+  ]
+ ],
+ "CAP": [
+  {
+   "a": 0.0,
+   "b": 2.431,
+   "baris": [
+    "Sembilan bulan",
+    "menanti si kecil."
+   ]
+  },
+  {
+   "a": 2.431,
+   "b": 5.81,
+   "baris": [
+    "Saatnya memastikan ia",
+    "lahir dengan selamat."
+   ]
+  },
+  {
+   "a": 5.81,
+   "b": 9.855,
+   "baris": [
+    "Persalinan wajib dilakukan",
+    "di fasilitas kesehatan,"
+   ]
+  },
+  {
+   "a": 9.855,
+   "b": 12.83,
+   "baris": [
+    "dan ditolong oleh tenaga",
+    "kesehatan yang kompeten:"
+   ]
+  },
+  {
+   "a": 12.83,
+   "b": 14.96,
+   "baris": [
+    "bidan atau dokter."
+   ]
+  },
+  {
+   "a": 14.96,
+   "b": 16.811,
+   "baris": [
+    "Di fasilitas kesehatan,"
+   ]
+  },
+  {
+   "a": 16.811,
+   "b": 19.81,
+   "baris": [
+    "persalinan dilakukan",
+    "dengan alat yang bersih,"
+   ]
+  },
+  {
+   "a": 19.81,
+   "b": 21.384,
+   "baris": [
+    "dicatat dengan baik,"
+   ]
+  },
+  {
+   "a": 21.384,
+   "b": 24.72,
+   "baris": [
+    "dan bisa segera dirujuk",
+    "bila terjadi masalah."
+   ]
+  },
+  {
+   "a": 24.72,
+   "b": 27.624,
+   "baris": [
+    "Untuk warga Kecamatan",
+    "Kapuas Hulu,"
+   ]
+  },
+  {
+   "a": 27.624,
+   "b": 30.89,
+   "baris": [
+    "persalinan dapat dilakukan",
+    "di Puskesmas Sei Hanyo."
+   ]
+  },
+  {
+   "a": 30.89,
+   "b": 32.657,
+   "baris": [
+    "Rencanakan sejak awal:"
+   ]
+  },
+  {
+   "a": 32.657,
+   "b": 35.09,
+   "baris": [
+    "tempat bersalin, pendamping,"
+   ]
+  },
+  {
+   "a": 35.09,
+   "b": 38.04,
+   "baris": [
+    "kendaraan, dan calon",
+    "pendonor darah."
+   ]
+  },
+  {
+   "a": 38.04,
+   "b": 39.884,
+   "baris": [
+    "Bila ada perdarahan,"
+   ]
+  },
+  {
+   "a": 39.884,
+   "b": 42.183,
+   "baris": [
+    "ketuban pecah",
+    "sebelum waktunya,"
+   ]
+  },
+  {
+   "a": 42.183,
+   "b": 44.18,
+   "baris": [
+    "atau gerakan",
+    "janin berkurang,"
+   ]
+  },
+  {
+   "a": 44.18,
+   "b": 46.23,
+   "baris": [
+    "segera ke fasilitas",
+    "kesehatan."
+   ]
+  },
+  {
+   "a": 46.23,
+   "b": 48.333,
+   "baris": [
+    "Lahir di tangan yang tepat,"
+   ]
+  },
+  {
+   "a": 48.333,
+   "b": 50.04,
+   "baris": [
+    "tumbuh dengan selamat."
+   ]
+  }
+ ],
+ "T": {
+  "p1kal": 0.9,
+  "p1hati": 4.712,
+  "p2pkm": 5.79,
+  "p2wajib": 6.499,
+  "p2bidan": 13.066,
+  "p2dokter": 13.875,
+  "p3": [
+   18.319,
+   19.558,
+   22.104
+  ],
+  "p4label": 25.415,
+  "p4jalan": 24.7,
+  "p4pkm": 28.912,
+  "p5": [
+   32.534,
+   33.838,
+   34.759,
+   35.909
+  ],
+  "p6": [
+   38.49,
+   39.318,
+   41.868
+  ],
+  "p6segera": 43.642,
+  "p7": 46.11,
+  "p7kutip": 46.31,
+  "kartuLogo": 50.49,
+  "sehat": 50.89,
+  "foto": 51.49,
+  "nama": 52.190000000000005,
+  "jabatan": 52.690000000000005,
+  "bintang": 53.29
+ },
+ "S": {
+  "P1": 0.0,
+  "P2": 5.49,
+  "P3": 14.64,
+  "P4": 24.4,
+  "P5": 30.57,
+  "P6": 37.72,
+  "P7": 45.91,
+  "Z": 49.99
+ },
+ "T_END": 49.99,
+ "DUR": 59.49,
+ "TEKAN": [
+  "bersih",
+  "bidan",
+  "dicatat",
+  "dirujuk",
+  "dokter",
+  "janin",
+  "ketuban",
+  "perdarahan",
+  "puskesmas",
+  "rencanakan",
+  "segera",
+  "selamat",
+  "tepat",
+  "wajib"
+ ],
+ "KLIEN": {
+  "instansi1": "UPT Puskesmas",
+  "instansi2": "Contoh",
+  "slogan": "Sehat Bersama",
+  "nama": "Nama Pimpinan, S.K.M.",
+  "jabatan": "Kepala UPT Puskesmas Contoh"
+ }
+}
